@@ -11,10 +11,9 @@ venv/
 frontend/node_modules/
 frontend/dist/
 
-# Large ML artifacts — stored via Git LFS
+# Large ML artifacts
 artifacts/vehicles.csv
-artifacts/best_random_forest.pkl
-artifacts/preprocessor.pkl
+artifacts/best_random_forest_original.pkl
 
 # Env files
 .env
