@@ -2,10 +2,10 @@
   "model_name": "Tuned Random Forest Regressor",
   "target_variable": "combined_mpg (EPA Combined MPG)",
   "hyperparameters": {
-    "n_estimators": 300,
-    "max_depth": 30,
+    "n_estimators": 50,
+    "max_depth": 15,
     "min_samples_split": 10,
-    "min_samples_leaf": 1,
+    "min_samples_leaf": 2,
     "cv_rmse": 1.4394
   },
   "dataset_summary": {
@@ -22,18 +22,18 @@
     "max_combined_mpg": 59
   },
   "metrics": {
-    "mae": 0.8679,
-    "rmse": 1.4477,
-    "r2": 0.9337,
-    "within_2_mpg_pct": 90.84,
-    "within_3_mpg_pct": 96.06
+    "mae": 1.0201,
+    "rmse": 1.5746,
+    "r2": 0.9216,
+    "within_2_mpg_pct": 87.68,
+    "within_3_mpg_pct": 94.9
   },
   "model_comparison": [
     {
       "model": "Random Forest (Tuned)",
-      "mae": 0.8679,
-      "rmse": 1.4477,
-      "r2": 0.9337,
+      "mae": 1.0201,
+      "rmse": 1.5746,
+      "r2": 0.9216,
       "is_active": true
     },
     {
@@ -68,38 +68,38 @@
   "grouped_feature_importance": [
     {
       "feature": "Engine Displacement",
-      "importance": 0.635359,
-      "percentage": 63.54
+      "importance": 0.648541,
+      "percentage": 64.85
     },
     {
       "feature": "Model Year",
-      "importance": 0.133478,
-      "percentage": 13.35
+      "importance": 0.130974,
+      "percentage": 13.1
     },
     {
       "feature": "Transmission",
-      "importance": 0.099715,
-      "percentage": 9.97
+      "importance": 0.095151,
+      "percentage": 9.52
     },
     {
       "feature": "Vehicle Class",
-      "importance": 0.051791,
-      "percentage": 5.18
+      "importance": 0.046072,
+      "percentage": 4.61
     },
     {
       "feature": "Drivetrain",
-      "importance": 0.038335,
-      "percentage": 3.83
+      "importance": 0.038225,
+      "percentage": 3.82
     },
     {
       "feature": "Fuel Type",
-      "importance": 0.031098,
-      "percentage": 3.11
+      "importance": 0.030563,
+      "percentage": 3.06
     },
     {
       "feature": "Engine Cylinders",
-      "importance": 0.010224,
-      "percentage": 1.02
+      "importance": 0.010474,
+      "percentage": 1.05
     }
   ],
   "top_encoded_features": [
@@ -107,240 +107,240 @@
       "feature": "Engine Displacement",
       "raw_feature": "numerical__engine_displacement_liters",
       "group": "Engine Displacement",
-      "importance": 0.635359,
-      "percentage": 63.54
+      "importance": 0.648541,
+      "percentage": 64.85
     },
     {
       "feature": "Model Year",
       "raw_feature": "numerical__model_year",
       "group": "Model Year",
-      "importance": 0.133478,
-      "percentage": 13.35
+      "importance": 0.130974,
+      "percentage": 13.1
     },
     {
       "feature": "Transmission: Automatic (variable gear ratios)",
       "raw_feature": "categorical__transmission_type_Automatic (variable gear ratios)",
       "group": "Transmission",
-      "importance": 0.03557,
-      "percentage": 3.56
+      "importance": 0.035738,
+      "percentage": 3.57
     },
     {
       "feature": "Drivetrain: Front-Wheel Drive",
       "raw_feature": "categorical__drivetrain_Front-Wheel Drive",
       "group": "Drivetrain",
-      "importance": 0.024666,
+      "importance": 0.024693,
       "percentage": 2.47
     },
     {
       "feature": "Fuel Type: Diesel",
       "raw_feature": "categorical__primary_fuel_type_Diesel",
       "group": "Fuel Type",
-      "importance": 0.023071,
-      "percentage": 2.31
+      "importance": 0.02356,
+      "percentage": 2.36
     },
     {
       "feature": "Transmission: Automatic (AV-S6)",
       "raw_feature": "categorical__transmission_type_Automatic (AV-S6)",
       "group": "Transmission",
-      "importance": 0.016717,
-      "percentage": 1.67
+      "importance": 0.01716,
+      "percentage": 1.72
     },
     {
       "feature": "Vehicle Class: Midsize Cars",
       "raw_feature": "categorical__vehicle_class_Midsize Cars",
       "group": "Vehicle Class",
-      "importance": 0.011753,
-      "percentage": 1.18
+      "importance": 0.011645,
+      "percentage": 1.16
     },
     {
       "feature": "Engine Cylinders",
       "raw_feature": "numerical__engine_cylinders",
       "group": "Engine Cylinders",
-      "importance": 0.010224,
-      "percentage": 1.02
+      "importance": 0.010474,
+      "percentage": 1.05
     },
     {
       "feature": "Transmission: Automatic (AM-S6)",
       "raw_feature": "categorical__transmission_type_Automatic (AM-S6)",
       "group": "Transmission",
-      "importance": 0.009551,
-      "percentage": 0.96
+      "importance": 0.00978,
+      "percentage": 0.98
     },
     {
       "feature": "Transmission: Automatic (AM6)",
       "raw_feature": "categorical__transmission_type_Automatic (AM6)",
       "group": "Transmission",
-      "importance": 0.007836,
-      "percentage": 0.78
+      "importance": 0.008028,
+      "percentage": 0.8
     },
     {
       "feature": "Vehicle Class: Large Cars",
       "raw_feature": "categorical__vehicle_class_Large Cars",
       "group": "Vehicle Class",
-      "importance": 0.007203,
-      "percentage": 0.72
+      "importance": 0.006705,
+      "percentage": 0.67
     },
     {
       "feature": "Vehicle Class: Compact Cars",
       "raw_feature": "categorical__vehicle_class_Compact Cars",
       "group": "Vehicle Class",
-      "importance": 0.006905,
-      "percentage": 0.69
+      "importance": 0.006136,
+      "percentage": 0.61
     },
     {
       "feature": "Fuel Type: Regular Gasoline",
       "raw_feature": "categorical__primary_fuel_type_Regular Gasoline",
       "group": "Fuel Type",
-      "importance": 0.004424,
-      "percentage": 0.44
+      "importance": 0.004302,
+      "percentage": 0.43
     },
     {
       "feature": "Transmission: Manual 5-spd",
       "raw_feature": "categorical__transmission_type_Manual 5-spd",
       "group": "Transmission",
-      "importance": 0.004083,
-      "percentage": 0.41
+      "importance": 0.003834,
+      "percentage": 0.38
     },
     {
       "feature": "Transmission: Automatic 3-spd",
       "raw_feature": "categorical__transmission_type_Automatic 3-spd",
       "group": "Transmission",
-      "importance": 0.00374,
-      "percentage": 0.37
+      "importance": 0.003825,
+      "percentage": 0.38
     }
   ],
   "actual_vs_predicted_sample": [
     {
       "actual": 32.0,
-      "predicted": 33.21
+      "predicted": 32.33
     },
     {
       "actual": 24.0,
-      "predicted": 22.96
+      "predicted": 22.77
     },
     {
       "actual": 43.0,
-      "predicted": 33.28
+      "predicted": 33.0
     },
     {
       "actual": 29.0,
-      "predicted": 28.97
+      "predicted": 27.91
     },
     {
       "actual": 23.0,
-      "predicted": 24.67
+      "predicted": 24.42
     },
     {
       "actual": 23.0,
-      "predicted": 22.55
+      "predicted": 22.38
     },
     {
       "actual": 22.0,
-      "predicted": 21.85
+      "predicted": 20.85
     },
     {
       "actual": 15.0,
-      "predicted": 14.5
+      "predicted": 14.58
     },
     {
       "actual": 24.0,
-      "predicted": 23.87
+      "predicted": 23.91
     },
     {
       "actual": 18.0,
-      "predicted": 20.09
+      "predicted": 20.36
     },
     {
       "actual": 20.0,
-      "predicted": 19.27
+      "predicted": 19.41
     },
     {
       "actual": 23.0,
-      "predicted": 26.79
+      "predicted": 27.62
     },
     {
       "actual": 12.0,
-      "predicted": 12.32
+      "predicted": 12.35
     },
     {
       "actual": 20.0,
-      "predicted": 20.15
+      "predicted": 21.34
     },
     {
       "actual": 18.0,
-      "predicted": 20.57
+      "predicted": 21.35
     },
     {
       "actual": 19.0,
-      "predicted": 18.05
+      "predicted": 17.85
     },
     {
       "actual": 15.0,
-      "predicted": 15.63
+      "predicted": 15.64
     },
     {
       "actual": 19.0,
-      "predicted": 18.09
+      "predicted": 17.92
     },
     {
       "actual": 25.0,
-      "predicted": 27.16
+      "predicted": 26.24
     },
     {
       "actual": 22.0,
-      "predicted": 23.82
+      "predicted": 23.33
     },
     {
       "actual": 28.0,
-      "predicted": 27.23
+      "predicted": 27.19
     },
     {
       "actual": 15.0,
-      "predicted": 15.66
+      "predicted": 15.65
     },
     {
       "actual": 20.0,
-      "predicted": 18.98
+      "predicted": 19.17
     },
     {
       "actual": 17.0,
-      "predicted": 16.11
+      "predicted": 15.65
     },
     {
       "actual": 18.0,
-      "predicted": 17.98
+      "predicted": 17.49
     },
     {
       "actual": 22.0,
-      "predicted": 21.86
+      "predicted": 21.36
     },
     {
       "actual": 19.0,
-      "predicted": 18.68
+      "predicted": 18.7
     },
     {
       "actual": 28.0,
-      "predicted": 29.04
+      "predicted": 29.24
     },
     {
       "actual": 18.0,
-      "predicted": 17.08
+      "predicted": 16.68
     },
     {
       "actual": 18.0,
-      "predicted": 16.9
+      "predicted": 16.95
     },
     {
       "actual": 20.0,
-      "predicted": 19.74
+      "predicted": 19.73
     },
     {
       "actual": 19.0,
-      "predicted": 18.84
+      "predicted": 19.23
     },
     {
       "actual": 39.0,
-      "predicted": 37.77
+      "predicted": 37.88
     },
     {
       "actual": 19.0,
@@ -348,155 +348,155 @@
     },
     {
       "actual": 14.0,
-      "predicted": 13.32
+      "predicted": 13.39
     },
     {
       "actual": 29.0,
-      "predicted": 30.2
+      "predicted": 29.78
     },
     {
       "actual": 18.0,
-      "predicted": 17.93
+      "predicted": 18.02
     },
     {
       "actual": 16.0,
-      "predicted": 15.97
+      "predicted": 15.96
     },
     {
       "actual": 21.0,
-      "predicted": 25.01
+      "predicted": 24.88
     },
     {
       "actual": 26.0,
-      "predicted": 25.55
+      "predicted": 25.61
     },
     {
       "actual": 16.0,
-      "predicted": 17.77
+      "predicted": 18.52
     },
     {
       "actual": 13.0,
-      "predicted": 12.84
+      "predicted": 12.81
     },
     {
       "actual": 16.0,
-      "predicted": 17.06
+      "predicted": 17.09
     },
     {
       "actual": 20.0,
-      "predicted": 19.99
+      "predicted": 20.25
     },
     {
       "actual": 16.0,
-      "predicted": 16.53
+      "predicted": 17.56
     },
     {
       "actual": 19.0,
-      "predicted": 18.76
+      "predicted": 18.73
     },
     {
       "actual": 24.0,
-      "predicted": 22.28
+      "predicted": 21.82
     },
     {
       "actual": 22.0,
-      "predicted": 22.6
+      "predicted": 22.37
     },
     {
       "actual": 17.0,
-      "predicted": 15.79
+      "predicted": 15.46
     },
     {
       "actual": 21.0,
-      "predicted": 23.84
+      "predicted": 23.57
     },
     {
       "actual": 13.0,
-      "predicted": 13.98
+      "predicted": 13.74
     },
     {
       "actual": 20.0,
-      "predicted": 20.02
+      "predicted": 21.02
     },
     {
       "actual": 15.0,
-      "predicted": 14.23
+      "predicted": 14.32
     },
     {
       "actual": 16.0,
-      "predicted": 15.52
+      "predicted": 15.49
     },
     {
       "actual": 21.0,
-      "predicted": 21.04
+      "predicted": 21.06
     },
     {
       "actual": 17.0,
-      "predicted": 16.97
+      "predicted": 17.35
     },
     {
       "actual": 24.0,
-      "predicted": 22.02
+      "predicted": 22.03
     },
     {
       "actual": 20.0,
-      "predicted": 18.28
+      "predicted": 18.63
     },
     {
       "actual": 24.0,
-      "predicted": 23.9
+      "predicted": 22.26
     },
     {
       "actual": 30.0,
-      "predicted": 30.3
+      "predicted": 29.72
     },
     {
       "actual": 18.0,
-      "predicted": 18.0
+      "predicted": 17.12
     },
     {
       "actual": 25.0,
-      "predicted": 24.7
+      "predicted": 24.76
     },
     {
       "actual": 17.0,
-      "predicted": 20.56
+      "predicted": 20.45
     },
     {
       "actual": 24.0,
-      "predicted": 25.27
+      "predicted": 24.94
     },
     {
       "actual": 21.0,
-      "predicted": 19.2
+      "predicted": 19.73
     },
     {
       "actual": 19.0,
-      "predicted": 19.1
+      "predicted": 19.62
     },
     {
       "actual": 18.0,
-      "predicted": 18.89
+      "predicted": 18.14
     },
     {
       "actual": 33.0,
-      "predicted": 31.11
+      "predicted": 30.82
     },
     {
       "actual": 29.0,
-      "predicted": 27.49
+      "predicted": 28.05
     },
     {
       "actual": 16.0,
-      "predicted": 16.06
+      "predicted": 16.25
     },
     {
       "actual": 17.0,
-      "predicted": 17.04
+      "predicted": 16.84
     },
     {
       "actual": 24.0,
-      "predicted": 23.75
+      "predicted": 23.46
     },
     {
       "actual": 14.0,
@@ -504,947 +504,91 @@
     },
     {
       "actual": 18.0,
-      "predicted": 18.11
-    },
-    {
-      "actual": 15.0,
-      "predicted": 14.81
-    },
-    {
-      "actual": 23.0,
-      "predicted": 23.54
-    },
-    {
-      "actual": 17.0,
-      "predicted": 16.76
-    },
-    {
-      "actual": 17.0,
-      "predicted": 17.01
-    },
-    {
-      "actual": 21.0,
-      "predicted": 20.4
-    },
-    {
-      "actual": 20.0,
-      "predicted": 19.28
-    },
-    {
-      "actual": 24.0,
-      "predicted": 24.13
-    },
-    {
-      "actual": 18.0,
-      "predicted": 17.57
-    },
-    {
-      "actual": 17.0,
-      "predicted": 17.49
-    },
-    {
-      "actual": 24.0,
-      "predicted": 23.79
-    },
-    {
-      "actual": 21.0,
-      "predicted": 20.9
-    },
-    {
-      "actual": 15.0,
-      "predicted": 15.63
-    },
-    {
-      "actual": 18.0,
-      "predicted": 17.69
-    },
-    {
-      "actual": 16.0,
-      "predicted": 15.44
-    },
-    {
-      "actual": 17.0,
-      "predicted": 18.63
-    },
-    {
-      "actual": 15.0,
-      "predicted": 15.48
-    },
-    {
-      "actual": 19.0,
-      "predicted": 18.96
-    },
-    {
-      "actual": 9.0,
-      "predicted": 8.77
-    },
-    {
-      "actual": 18.0,
-      "predicted": 24.06
-    },
-    {
-      "actual": 24.0,
-      "predicted": 24.94
-    },
-    {
-      "actual": 18.0,
-      "predicted": 17.92
-    },
-    {
-      "actual": 15.0,
-      "predicted": 14.86
-    },
-    {
-      "actual": 23.0,
-      "predicted": 22.79
-    },
-    {
-      "actual": 21.0,
-      "predicted": 20.16
-    },
-    {
-      "actual": 17.0,
-      "predicted": 16.7
-    },
-    {
-      "actual": 13.0,
-      "predicted": 15.25
-    },
-    {
-      "actual": 17.0,
       "predicted": 17.68
     },
     {
-      "actual": 34.0,
-      "predicted": 34.94
-    },
-    {
-      "actual": 18.0,
-      "predicted": 17.77
-    },
-    {
       "actual": 15.0,
-      "predicted": 14.56
-    },
-    {
-      "actual": 22.0,
-      "predicted": 22.95
-    },
-    {
-      "actual": 28.0,
-      "predicted": 27.27
-    },
-    {
-      "actual": 16.0,
-      "predicted": 15.42
-    },
-    {
-      "actual": 18.0,
-      "predicted": 21.88
-    },
-    {
-      "actual": 18.0,
-      "predicted": 18.0
-    },
-    {
-      "actual": 18.0,
-      "predicted": 18.72
+      "predicted": 14.84
     },
     {
       "actual": 23.0,
-      "predicted": 23.03
-    },
-    {
-      "actual": 18.0,
-      "predicted": 17.5
-    },
-    {
-      "actual": 16.0,
-      "predicted": 18.29
-    },
-    {
-      "actual": 29.0,
-      "predicted": 28.3
-    },
-    {
-      "actual": 21.0,
-      "predicted": 20.22
-    },
-    {
-      "actual": 31.0,
-      "predicted": 29.94
-    },
-    {
-      "actual": 18.0,
-      "predicted": 18.17
-    },
-    {
-      "actual": 27.0,
-      "predicted": 26.69
-    },
-    {
-      "actual": 12.0,
-      "predicted": 12.04
-    },
-    {
-      "actual": 27.0,
-      "predicted": 28.24
-    },
-    {
-      "actual": 14.0,
-      "predicted": 13.62
-    },
-    {
-      "actual": 25.0,
-      "predicted": 23.33
-    },
-    {
-      "actual": 30.0,
-      "predicted": 28.75
-    },
-    {
-      "actual": 22.0,
-      "predicted": 23.58
-    },
-    {
-      "actual": 28.0,
-      "predicted": 28.03
-    },
-    {
-      "actual": 20.0,
-      "predicted": 22.23
-    },
-    {
-      "actual": 12.0,
-      "predicted": 11.34
-    },
-    {
-      "actual": 21.0,
-      "predicted": 22.53
-    },
-    {
-      "actual": 28.0,
-      "predicted": 26.73
-    },
-    {
-      "actual": 18.0,
-      "predicted": 18.02
-    },
-    {
-      "actual": 15.0,
-      "predicted": 15.35
-    },
-    {
-      "actual": 20.0,
-      "predicted": 19.86
-    },
-    {
-      "actual": 39.0,
-      "predicted": 39.49
-    },
-    {
-      "actual": 18.0,
-      "predicted": 18.97
+      "predicted": 23.56
     },
     {
       "actual": 17.0,
-      "predicted": 16.95
-    },
-    {
-      "actual": 18.0,
-      "predicted": 17.71
-    },
-    {
-      "actual": 31.0,
-      "predicted": 29.13
-    },
-    {
-      "actual": 26.0,
-      "predicted": 25.76
-    },
-    {
-      "actual": 16.0,
-      "predicted": 16.66
+      "predicted": 16.75
     },
     {
       "actual": 17.0,
-      "predicted": 16.96
+      "predicted": 16.23
     },
     {
-      "actual": 23.0,
-      "predicted": 22.89
-    },
-    {
-      "actual": 27.0,
-      "predicted": 26.83
-    },
-    {
-      "actual": 22.0,
-      "predicted": 23.59
-    },
-    {
-      "actual": 25.0,
-      "predicted": 25.87
+      "actual": 21.0,
+      "predicted": 20.55
     },
     {
       "actual": 20.0,
-      "predicted": 19.23
-    },
-    {
-      "actual": 30.0,
-      "predicted": 28.31
-    },
-    {
-      "actual": 27.0,
-      "predicted": 25.79
-    },
-    {
-      "actual": 23.0,
-      "predicted": 23.66
-    },
-    {
-      "actual": 29.0,
-      "predicted": 28.1
-    },
-    {
-      "actual": 28.0,
-      "predicted": 29.21
-    },
-    {
-      "actual": 21.0,
-      "predicted": 19.42
-    },
-    {
-      "actual": 16.0,
-      "predicted": 16.56
-    },
-    {
-      "actual": 18.0,
-      "predicted": 19.04
-    },
-    {
-      "actual": 14.0,
-      "predicted": 14.32
-    },
-    {
-      "actual": 18.0,
-      "predicted": 16.86
-    },
-    {
-      "actual": 21.0,
-      "predicted": 20.83
-    },
-    {
-      "actual": 22.0,
-      "predicted": 22.65
-    },
-    {
-      "actual": 14.0,
-      "predicted": 15.4
-    },
-    {
-      "actual": 13.0,
-      "predicted": 12.73
-    },
-    {
-      "actual": 35.0,
-      "predicted": 33.47
-    },
-    {
-      "actual": 15.0,
-      "predicted": 15.08
-    },
-    {
-      "actual": 21.0,
-      "predicted": 20.7
-    },
-    {
-      "actual": 22.0,
-      "predicted": 20.86
-    },
-    {
-      "actual": 16.0,
-      "predicted": 16.07
-    },
-    {
-      "actual": 19.0,
-      "predicted": 19.44
-    },
-    {
-      "actual": 22.0,
-      "predicted": 21.39
-    },
-    {
-      "actual": 15.0,
-      "predicted": 16.72
-    },
-    {
-      "actual": 18.0,
-      "predicted": 17.16
-    },
-    {
-      "actual": 22.0,
-      "predicted": 24.3
-    },
-    {
-      "actual": 17.0,
-      "predicted": 16.82
-    },
-    {
-      "actual": 23.0,
-      "predicted": 24.11
-    },
-    {
-      "actual": 15.0,
-      "predicted": 14.97
-    },
-    {
-      "actual": 26.0,
-      "predicted": 25.83
-    },
-    {
-      "actual": 19.0,
-      "predicted": 18.39
-    },
-    {
-      "actual": 34.0,
-      "predicted": 33.52
-    },
-    {
-      "actual": 18.0,
-      "predicted": 17.48
-    },
-    {
-      "actual": 13.0,
-      "predicted": 13.96
+      "predicted": 19.46
     },
     {
       "actual": 24.0,
-      "predicted": 23.86
+      "predicted": 25.02
     },
     {
-      "actual": 33.0,
-      "predicted": 34.8
-    },
-    {
-      "actual": 30.0,
-      "predicted": 29.33
-    },
-    {
-      "actual": 34.0,
-      "predicted": 34.11
-    },
-    {
-      "actual": 32.0,
-      "predicted": 29.1
+      "actual": 18.0,
+      "predicted": 17.63
     },
     {
       "actual": 17.0,
-      "predicted": 15.96
+      "predicted": 17.04
     },
     {
-      "actual": 25.0,
-      "predicted": 24.14
+      "actual": 24.0,
+      "predicted": 23.87
     },
     {
-      "actual": 20.0,
-      "predicted": 19.98
+      "actual": 21.0,
+      "predicted": 21.02
+    },
+    {
+      "actual": 15.0,
+      "predicted": 15.67
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.68
+    },
+    {
+      "actual": 16.0,
+      "predicted": 14.82
+    },
+    {
+      "actual": 17.0,
+      "predicted": 18.76
+    },
+    {
+      "actual": 15.0,
+      "predicted": 16.4
     },
     {
       "actual": 19.0,
       "predicted": 18.91
     },
     {
-      "actual": 20.0,
-      "predicted": 19.98
-    },
-    {
-      "actual": 23.0,
-      "predicted": 22.67
-    },
-    {
-      "actual": 26.0,
-      "predicted": 26.34
-    },
-    {
-      "actual": 17.0,
-      "predicted": 16.47
-    },
-    {
-      "actual": 21.0,
-      "predicted": 20.66
-    },
-    {
-      "actual": 15.0,
-      "predicted": 14.47
-    },
-    {
-      "actual": 20.0,
-      "predicted": 20.24
-    },
-    {
-      "actual": 27.0,
-      "predicted": 22.91
-    },
-    {
-      "actual": 13.0,
-      "predicted": 13.14
-    },
-    {
-      "actual": 23.0,
-      "predicted": 21.85
-    },
-    {
-      "actual": 20.0,
-      "predicted": 20.09
-    },
-    {
-      "actual": 26.0,
-      "predicted": 25.31
-    },
-    {
-      "actual": 22.0,
-      "predicted": 21.6
-    },
-    {
-      "actual": 16.0,
-      "predicted": 16.33
+      "actual": 9.0,
+      "predicted": 8.78
     },
     {
       "actual": 18.0,
-      "predicted": 16.15
-    },
-    {
-      "actual": 18.0,
-      "predicted": 17.83
-    },
-    {
-      "actual": 23.0,
-      "predicted": 22.13
-    },
-    {
-      "actual": 21.0,
-      "predicted": 21.42
-    },
-    {
-      "actual": 36.0,
-      "predicted": 34.87
-    },
-    {
-      "actual": 23.0,
-      "predicted": 23.06
-    },
-    {
-      "actual": 25.0,
-      "predicted": 24.76
-    },
-    {
-      "actual": 23.0,
-      "predicted": 22.1
+      "predicted": 24.93
     },
     {
       "actual": 24.0,
-      "predicted": 23.98
-    },
-    {
-      "actual": 21.0,
-      "predicted": 20.98
-    },
-    {
-      "actual": 19.0,
-      "predicted": 18.64
-    },
-    {
-      "actual": 21.0,
-      "predicted": 20.51
-    },
-    {
-      "actual": 21.0,
-      "predicted": 19.81
-    },
-    {
-      "actual": 21.0,
-      "predicted": 20.97
-    },
-    {
-      "actual": 19.0,
-      "predicted": 19.61
-    },
-    {
-      "actual": 27.0,
-      "predicted": 25.74
-    },
-    {
-      "actual": 29.0,
-      "predicted": 30.68
-    },
-    {
-      "actual": 24.0,
-      "predicted": 21.48
-    },
-    {
-      "actual": 19.0,
-      "predicted": 19.16
-    },
-    {
-      "actual": 26.0,
-      "predicted": 26.41
-    },
-    {
-      "actual": 23.0,
-      "predicted": 22.76
-    },
-    {
-      "actual": 19.0,
-      "predicted": 20.17
-    },
-    {
-      "actual": 27.0,
-      "predicted": 29.98
-    },
-    {
-      "actual": 26.0,
-      "predicted": 26.62
-    },
-    {
-      "actual": 14.0,
-      "predicted": 13.97
-    },
-    {
-      "actual": 31.0,
-      "predicted": 26.65
+      "predicted": 24.95
     },
     {
       "actual": 18.0,
-      "predicted": 18.36
-    },
-    {
-      "actual": 27.0,
-      "predicted": 25.79
-    },
-    {
-      "actual": 18.0,
-      "predicted": 17.25
-    },
-    {
-      "actual": 15.0,
-      "predicted": 12.67
-    },
-    {
-      "actual": 17.0,
-      "predicted": 16.24
-    },
-    {
-      "actual": 26.0,
-      "predicted": 30.02
-    },
-    {
-      "actual": 21.0,
-      "predicted": 21.56
-    },
-    {
-      "actual": 21.0,
-      "predicted": 20.85
-    },
-    {
-      "actual": 25.0,
-      "predicted": 24.14
-    },
-    {
-      "actual": 29.0,
-      "predicted": 23.29
-    },
-    {
-      "actual": 14.0,
-      "predicted": 14.08
-    },
-    {
-      "actual": 26.0,
-      "predicted": 24.24
-    },
-    {
-      "actual": 27.0,
-      "predicted": 27.62
-    },
-    {
-      "actual": 26.0,
-      "predicted": 27.25
-    },
-    {
-      "actual": 17.0,
-      "predicted": 17.1
-    },
-    {
-      "actual": 16.0,
-      "predicted": 17.17
-    },
-    {
-      "actual": 30.0,
-      "predicted": 29.96
-    },
-    {
-      "actual": 15.0,
-      "predicted": 14.56
-    },
-    {
-      "actual": 19.0,
-      "predicted": 19.26
-    },
-    {
-      "actual": 26.0,
-      "predicted": 26.47
-    },
-    {
-      "actual": 17.0,
-      "predicted": 17.07
-    },
-    {
-      "actual": 18.0,
-      "predicted": 18.51
-    },
-    {
-      "actual": 17.0,
-      "predicted": 16.27
-    },
-    {
-      "actual": 16.0,
-      "predicted": 17.18
-    },
-    {
-      "actual": 19.0,
-      "predicted": 19.89
-    },
-    {
-      "actual": 21.0,
-      "predicted": 22.06
-    },
-    {
-      "actual": 26.0,
-      "predicted": 24.13
-    },
-    {
-      "actual": 19.0,
-      "predicted": 18.2
-    },
-    {
-      "actual": 19.0,
-      "predicted": 18.65
-    },
-    {
-      "actual": 28.0,
-      "predicted": 25.99
-    },
-    {
-      "actual": 28.0,
-      "predicted": 24.45
-    },
-    {
-      "actual": 13.0,
-      "predicted": 13.8
-    },
-    {
-      "actual": 35.0,
-      "predicted": 34.85
-    },
-    {
-      "actual": 22.0,
-      "predicted": 22.33
-    },
-    {
-      "actual": 18.0,
-      "predicted": 18.32
-    },
-    {
-      "actual": 28.0,
-      "predicted": 29.66
-    },
-    {
-      "actual": 18.0,
-      "predicted": 18.8
-    },
-    {
-      "actual": 19.0,
-      "predicted": 16.6
-    },
-    {
-      "actual": 27.0,
-      "predicted": 25.55
-    },
-    {
-      "actual": 20.0,
-      "predicted": 20.02
-    },
-    {
-      "actual": 21.0,
-      "predicted": 21.37
-    },
-    {
-      "actual": 18.0,
-      "predicted": 17.56
-    },
-    {
-      "actual": 19.0,
-      "predicted": 17.94
-    },
-    {
-      "actual": 19.0,
-      "predicted": 19.97
-    },
-    {
-      "actual": 12.0,
-      "predicted": 13.55
-    },
-    {
-      "actual": 32.0,
-      "predicted": 31.96
-    },
-    {
-      "actual": 17.0,
-      "predicted": 17.44
-    },
-    {
-      "actual": 22.0,
-      "predicted": 22.74
-    },
-    {
-      "actual": 20.0,
-      "predicted": 20.12
-    },
-    {
-      "actual": 18.0,
-      "predicted": 18.07
-    },
-    {
-      "actual": 16.0,
-      "predicted": 15.84
-    },
-    {
-      "actual": 30.0,
-      "predicted": 29.55
-    },
-    {
-      "actual": 18.0,
-      "predicted": 18.09
-    },
-    {
-      "actual": 16.0,
-      "predicted": 15.95
-    },
-    {
-      "actual": 18.0,
-      "predicted": 17.7
-    },
-    {
-      "actual": 18.0,
-      "predicted": 16.47
-    },
-    {
-      "actual": 24.0,
-      "predicted": 25.7
-    },
-    {
-      "actual": 25.0,
-      "predicted": 24.06
-    },
-    {
-      "actual": 11.0,
-      "predicted": 11.09
-    },
-    {
-      "actual": 19.0,
-      "predicted": 18.38
-    },
-    {
-      "actual": 29.0,
-      "predicted": 28.09
-    },
-    {
-      "actual": 22.0,
-      "predicted": 25.57
-    },
-    {
-      "actual": 20.0,
-      "predicted": 20.59
-    },
-    {
-      "actual": 16.0,
-      "predicted": 16.65
-    },
-    {
-      "actual": 19.0,
-      "predicted": 19.59
-    },
-    {
-      "actual": 22.0,
-      "predicted": 21.94
-    },
-    {
-      "actual": 18.0,
-      "predicted": 21.04
-    },
-    {
-      "actual": 30.0,
-      "predicted": 31.26
-    },
-    {
-      "actual": 18.0,
-      "predicted": 17.89
-    },
-    {
-      "actual": 18.0,
-      "predicted": 19.07
-    },
-    {
-      "actual": 21.0,
-      "predicted": 21.0
-    },
-    {
-      "actual": 18.0,
-      "predicted": 18.21
-    },
-    {
-      "actual": 20.0,
-      "predicted": 20.47
-    },
-    {
-      "actual": 20.0,
-      "predicted": 20.23
-    },
-    {
-      "actual": 17.0,
-      "predicted": 17.31
-    },
-    {
-      "actual": 15.0,
-      "predicted": 15.42
-    },
-    {
-      "actual": 28.0,
-      "predicted": 27.74
-    },
-    {
-      "actual": 22.0,
-      "predicted": 22.16
-    },
-    {
-      "actual": 26.0,
-      "predicted": 24.84
-    },
-    {
-      "actual": 19.0,
-      "predicted": 18.2
-    },
-    {
-      "actual": 18.0,
-      "predicted": 16.95
-    },
-    {
-      "actual": 29.0,
-      "predicted": 22.45
-    },
-    {
-      "actual": 18.0,
-      "predicted": 18.61
+      "predicted": 17.93
     },
     {
       "actual": 15.0,
@@ -1452,7 +596,863 @@
     },
     {
       "actual": 23.0,
-      "predicted": 22.08
+      "predicted": 22.4
+    },
+    {
+      "actual": 21.0,
+      "predicted": 20.07
+    },
+    {
+      "actual": 17.0,
+      "predicted": 16.49
+    },
+    {
+      "actual": 13.0,
+      "predicted": 16.08
+    },
+    {
+      "actual": 17.0,
+      "predicted": 17.59
+    },
+    {
+      "actual": 34.0,
+      "predicted": 34.87
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.4
+    },
+    {
+      "actual": 15.0,
+      "predicted": 14.63
+    },
+    {
+      "actual": 22.0,
+      "predicted": 23.56
+    },
+    {
+      "actual": 28.0,
+      "predicted": 26.47
+    },
+    {
+      "actual": 16.0,
+      "predicted": 15.42
+    },
+    {
+      "actual": 18.0,
+      "predicted": 22.31
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.09
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.79
+    },
+    {
+      "actual": 23.0,
+      "predicted": 22.85
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.51
+    },
+    {
+      "actual": 16.0,
+      "predicted": 17.41
+    },
+    {
+      "actual": 29.0,
+      "predicted": 28.0
+    },
+    {
+      "actual": 21.0,
+      "predicted": 19.96
+    },
+    {
+      "actual": 31.0,
+      "predicted": 28.04
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.07
+    },
+    {
+      "actual": 27.0,
+      "predicted": 25.77
+    },
+    {
+      "actual": 12.0,
+      "predicted": 12.18
+    },
+    {
+      "actual": 27.0,
+      "predicted": 28.45
+    },
+    {
+      "actual": 14.0,
+      "predicted": 13.36
+    },
+    {
+      "actual": 25.0,
+      "predicted": 23.49
+    },
+    {
+      "actual": 30.0,
+      "predicted": 26.93
+    },
+    {
+      "actual": 22.0,
+      "predicted": 24.82
+    },
+    {
+      "actual": 28.0,
+      "predicted": 26.96
+    },
+    {
+      "actual": 20.0,
+      "predicted": 22.18
+    },
+    {
+      "actual": 12.0,
+      "predicted": 12.0
+    },
+    {
+      "actual": 21.0,
+      "predicted": 22.22
+    },
+    {
+      "actual": 28.0,
+      "predicted": 26.31
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.01
+    },
+    {
+      "actual": 15.0,
+      "predicted": 16.25
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.01
+    },
+    {
+      "actual": 39.0,
+      "predicted": 39.7
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.95
+    },
+    {
+      "actual": 17.0,
+      "predicted": 17.18
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.27
+    },
+    {
+      "actual": 31.0,
+      "predicted": 29.13
+    },
+    {
+      "actual": 26.0,
+      "predicted": 25.74
+    },
+    {
+      "actual": 16.0,
+      "predicted": 17.6
+    },
+    {
+      "actual": 17.0,
+      "predicted": 16.55
+    },
+    {
+      "actual": 23.0,
+      "predicted": 23.89
+    },
+    {
+      "actual": 27.0,
+      "predicted": 27.55
+    },
+    {
+      "actual": 22.0,
+      "predicted": 23.8
+    },
+    {
+      "actual": 25.0,
+      "predicted": 26.71
+    },
+    {
+      "actual": 20.0,
+      "predicted": 19.19
+    },
+    {
+      "actual": 30.0,
+      "predicted": 27.82
+    },
+    {
+      "actual": 27.0,
+      "predicted": 25.94
+    },
+    {
+      "actual": 23.0,
+      "predicted": 23.45
+    },
+    {
+      "actual": 29.0,
+      "predicted": 27.35
+    },
+    {
+      "actual": 28.0,
+      "predicted": 27.74
+    },
+    {
+      "actual": 21.0,
+      "predicted": 18.18
+    },
+    {
+      "actual": 16.0,
+      "predicted": 16.7
+    },
+    {
+      "actual": 18.0,
+      "predicted": 19.13
+    },
+    {
+      "actual": 14.0,
+      "predicted": 14.56
+    },
+    {
+      "actual": 18.0,
+      "predicted": 16.74
+    },
+    {
+      "actual": 21.0,
+      "predicted": 20.62
+    },
+    {
+      "actual": 22.0,
+      "predicted": 23.69
+    },
+    {
+      "actual": 14.0,
+      "predicted": 15.6
+    },
+    {
+      "actual": 13.0,
+      "predicted": 12.66
+    },
+    {
+      "actual": 35.0,
+      "predicted": 33.43
+    },
+    {
+      "actual": 15.0,
+      "predicted": 15.24
+    },
+    {
+      "actual": 21.0,
+      "predicted": 20.67
+    },
+    {
+      "actual": 22.0,
+      "predicted": 21.62
+    },
+    {
+      "actual": 16.0,
+      "predicted": 16.31
+    },
+    {
+      "actual": 19.0,
+      "predicted": 19.49
+    },
+    {
+      "actual": 22.0,
+      "predicted": 21.35
+    },
+    {
+      "actual": 15.0,
+      "predicted": 16.24
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.87
+    },
+    {
+      "actual": 22.0,
+      "predicted": 24.93
+    },
+    {
+      "actual": 17.0,
+      "predicted": 17.06
+    },
+    {
+      "actual": 23.0,
+      "predicted": 22.7
+    },
+    {
+      "actual": 15.0,
+      "predicted": 16.51
+    },
+    {
+      "actual": 26.0,
+      "predicted": 24.95
+    },
+    {
+      "actual": 19.0,
+      "predicted": 18.11
+    },
+    {
+      "actual": 34.0,
+      "predicted": 33.14
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.63
+    },
+    {
+      "actual": 13.0,
+      "predicted": 15.28
+    },
+    {
+      "actual": 24.0,
+      "predicted": 23.49
+    },
+    {
+      "actual": 33.0,
+      "predicted": 34.87
+    },
+    {
+      "actual": 30.0,
+      "predicted": 26.53
+    },
+    {
+      "actual": 34.0,
+      "predicted": 33.88
+    },
+    {
+      "actual": 32.0,
+      "predicted": 29.27
+    },
+    {
+      "actual": 17.0,
+      "predicted": 15.64
+    },
+    {
+      "actual": 25.0,
+      "predicted": 24.74
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.11
+    },
+    {
+      "actual": 19.0,
+      "predicted": 19.29
+    },
+    {
+      "actual": 20.0,
+      "predicted": 19.86
+    },
+    {
+      "actual": 23.0,
+      "predicted": 22.79
+    },
+    {
+      "actual": 26.0,
+      "predicted": 24.97
+    },
+    {
+      "actual": 17.0,
+      "predicted": 16.48
+    },
+    {
+      "actual": 21.0,
+      "predicted": 20.77
+    },
+    {
+      "actual": 15.0,
+      "predicted": 15.58
+    },
+    {
+      "actual": 20.0,
+      "predicted": 19.82
+    },
+    {
+      "actual": 27.0,
+      "predicted": 22.6
+    },
+    {
+      "actual": 13.0,
+      "predicted": 12.8
+    },
+    {
+      "actual": 23.0,
+      "predicted": 21.11
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.11
+    },
+    {
+      "actual": 26.0,
+      "predicted": 25.26
+    },
+    {
+      "actual": 22.0,
+      "predicted": 21.57
+    },
+    {
+      "actual": 16.0,
+      "predicted": 16.27
+    },
+    {
+      "actual": 18.0,
+      "predicted": 16.31
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.79
+    },
+    {
+      "actual": 23.0,
+      "predicted": 21.89
+    },
+    {
+      "actual": 21.0,
+      "predicted": 21.87
+    },
+    {
+      "actual": 36.0,
+      "predicted": 34.78
+    },
+    {
+      "actual": 23.0,
+      "predicted": 24.12
+    },
+    {
+      "actual": 25.0,
+      "predicted": 24.34
+    },
+    {
+      "actual": 23.0,
+      "predicted": 21.83
+    },
+    {
+      "actual": 24.0,
+      "predicted": 23.78
+    },
+    {
+      "actual": 21.0,
+      "predicted": 21.1
+    },
+    {
+      "actual": 19.0,
+      "predicted": 17.26
+    },
+    {
+      "actual": 21.0,
+      "predicted": 20.15
+    },
+    {
+      "actual": 21.0,
+      "predicted": 19.8
+    },
+    {
+      "actual": 21.0,
+      "predicted": 20.77
+    },
+    {
+      "actual": 19.0,
+      "predicted": 20.75
+    },
+    {
+      "actual": 27.0,
+      "predicted": 25.88
+    },
+    {
+      "actual": 29.0,
+      "predicted": 30.63
+    },
+    {
+      "actual": 24.0,
+      "predicted": 22.04
+    },
+    {
+      "actual": 19.0,
+      "predicted": 19.26
+    },
+    {
+      "actual": 26.0,
+      "predicted": 26.29
+    },
+    {
+      "actual": 23.0,
+      "predicted": 23.79
+    },
+    {
+      "actual": 19.0,
+      "predicted": 20.25
+    },
+    {
+      "actual": 27.0,
+      "predicted": 29.2
+    },
+    {
+      "actual": 26.0,
+      "predicted": 26.83
+    },
+    {
+      "actual": 14.0,
+      "predicted": 14.01
+    },
+    {
+      "actual": 31.0,
+      "predicted": 28.81
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.62
+    },
+    {
+      "actual": 27.0,
+      "predicted": 25.25
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.56
+    },
+    {
+      "actual": 15.0,
+      "predicted": 12.05
+    },
+    {
+      "actual": 17.0,
+      "predicted": 16.48
+    },
+    {
+      "actual": 26.0,
+      "predicted": 29.43
+    },
+    {
+      "actual": 21.0,
+      "predicted": 20.58
+    },
+    {
+      "actual": 21.0,
+      "predicted": 20.77
+    },
+    {
+      "actual": 25.0,
+      "predicted": 24.83
+    },
+    {
+      "actual": 29.0,
+      "predicted": 24.82
+    },
+    {
+      "actual": 14.0,
+      "predicted": 14.1
+    },
+    {
+      "actual": 26.0,
+      "predicted": 22.69
+    },
+    {
+      "actual": 27.0,
+      "predicted": 27.58
+    },
+    {
+      "actual": 26.0,
+      "predicted": 26.94
+    },
+    {
+      "actual": 17.0,
+      "predicted": 17.22
+    },
+    {
+      "actual": 16.0,
+      "predicted": 17.35
+    },
+    {
+      "actual": 30.0,
+      "predicted": 29.3
+    },
+    {
+      "actual": 15.0,
+      "predicted": 14.63
+    },
+    {
+      "actual": 19.0,
+      "predicted": 19.14
+    },
+    {
+      "actual": 26.0,
+      "predicted": 26.72
+    },
+    {
+      "actual": 17.0,
+      "predicted": 17.28
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.54
+    },
+    {
+      "actual": 17.0,
+      "predicted": 16.3
+    },
+    {
+      "actual": 16.0,
+      "predicted": 17.05
+    },
+    {
+      "actual": 19.0,
+      "predicted": 21.88
+    },
+    {
+      "actual": 21.0,
+      "predicted": 22.8
+    },
+    {
+      "actual": 26.0,
+      "predicted": 25.02
+    },
+    {
+      "actual": 19.0,
+      "predicted": 16.89
+    },
+    {
+      "actual": 19.0,
+      "predicted": 19.22
+    },
+    {
+      "actual": 28.0,
+      "predicted": 24.82
+    },
+    {
+      "actual": 28.0,
+      "predicted": 24.65
+    },
+    {
+      "actual": 13.0,
+      "predicted": 13.6
+    },
+    {
+      "actual": 35.0,
+      "predicted": 34.85
+    },
+    {
+      "actual": 22.0,
+      "predicted": 23.31
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.72
+    },
+    {
+      "actual": 28.0,
+      "predicted": 31.9
+    },
+    {
+      "actual": 18.0,
+      "predicted": 21.42
+    },
+    {
+      "actual": 19.0,
+      "predicted": 16.26
+    },
+    {
+      "actual": 27.0,
+      "predicted": 24.93
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.46
+    },
+    {
+      "actual": 21.0,
+      "predicted": 21.11
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.32
+    },
+    {
+      "actual": 19.0,
+      "predicted": 18.02
+    },
+    {
+      "actual": 19.0,
+      "predicted": 20.38
+    },
+    {
+      "actual": 12.0,
+      "predicted": 13.72
+    },
+    {
+      "actual": 32.0,
+      "predicted": 32.52
+    },
+    {
+      "actual": 17.0,
+      "predicted": 17.41
+    },
+    {
+      "actual": 22.0,
+      "predicted": 22.81
+    },
+    {
+      "actual": 20.0,
+      "predicted": 19.21
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.43
+    },
+    {
+      "actual": 16.0,
+      "predicted": 16.17
+    },
+    {
+      "actual": 30.0,
+      "predicted": 29.33
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.79
+    },
+    {
+      "actual": 16.0,
+      "predicted": 15.85
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.68
+    },
+    {
+      "actual": 18.0,
+      "predicted": 16.58
+    },
+    {
+      "actual": 24.0,
+      "predicted": 25.8
+    },
+    {
+      "actual": 25.0,
+      "predicted": 24.49
+    },
+    {
+      "actual": 11.0,
+      "predicted": 11.26
+    },
+    {
+      "actual": 19.0,
+      "predicted": 18.08
+    },
+    {
+      "actual": 29.0,
+      "predicted": 27.75
+    },
+    {
+      "actual": 22.0,
+      "predicted": 24.31
+    },
+    {
+      "actual": 20.0,
+      "predicted": 21.11
+    },
+    {
+      "actual": 16.0,
+      "predicted": 16.15
+    },
+    {
+      "actual": 19.0,
+      "predicted": 19.22
+    },
+    {
+      "actual": 22.0,
+      "predicted": 21.95
+    },
+    {
+      "actual": 18.0,
+      "predicted": 21.87
+    },
+    {
+      "actual": 30.0,
+      "predicted": 30.71
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.96
+    },
+    {
+      "actual": 18.0,
+      "predicted": 19.02
+    },
+    {
+      "actual": 21.0,
+      "predicted": 21.0
+    },
+    {
+      "actual": 18.0,
+      "predicted": 16.99
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.08
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.56
+    },
+    {
+      "actual": 17.0,
+      "predicted": 16.77
+    },
+    {
+      "actual": 15.0,
+      "predicted": 15.4
+    },
+    {
+      "actual": 28.0,
+      "predicted": 27.15
+    },
+    {
+      "actual": 22.0,
+      "predicted": 21.9
+    },
+    {
+      "actual": 26.0,
+      "predicted": 24.45
+    },
+    {
+      "actual": 19.0,
+      "predicted": 17.67
+    },
+    {
+      "actual": 18.0,
+      "predicted": 16.61
+    },
+    {
+      "actual": 29.0,
+      "predicted": 24.69
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.73
+    },
+    {
+      "actual": 15.0,
+      "predicted": 14.69
+    },
+    {
+      "actual": 23.0,
+      "predicted": 22.72
     },
     {
       "actual": 21.0,
@@ -1464,79 +1464,79 @@
     },
     {
       "actual": 14.0,
-      "predicted": 14.32
+      "predicted": 14.35
     },
     {
       "actual": 12.0,
-      "predicted": 13.07
+      "predicted": 13.22
     },
     {
       "actual": 20.0,
-      "predicted": 20.01
+      "predicted": 20.05
     },
     {
       "actual": 21.0,
-      "predicted": 21.27
+      "predicted": 21.36
     },
     {
       "actual": 20.0,
-      "predicted": 17.84
+      "predicted": 18.04
     },
     {
       "actual": 28.0,
-      "predicted": 23.45
+      "predicted": 23.78
     },
     {
       "actual": 19.0,
-      "predicted": 19.06
+      "predicted": 18.62
     },
     {
       "actual": 28.0,
-      "predicted": 26.41
+      "predicted": 26.05
     },
     {
       "actual": 32.0,
-      "predicted": 31.38
+      "predicted": 30.82
     },
     {
       "actual": 21.0,
-      "predicted": 19.86
+      "predicted": 20.82
     },
     {
       "actual": 19.0,
-      "predicted": 19.38
+      "predicted": 19.31
     },
     {
       "actual": 14.0,
-      "predicted": 13.57
+      "predicted": 13.41
     },
     {
       "actual": 17.0,
-      "predicted": 18.2
+      "predicted": 18.08
     },
     {
       "actual": 17.0,
-      "predicted": 16.06
+      "predicted": 16.26
     },
     {
       "actual": 24.0,
-      "predicted": 24.34
+      "predicted": 24.33
     },
     {
       "actual": 51.0,
-      "predicted": 45.67
+      "predicted": 45.87
     },
     {
       "actual": 20.0,
-      "predicted": 21.46
+      "predicted": 21.1
     },
     {
       "actual": 20.0,
-      "predicted": 18.79
+      "predicted": 19.09
     },
     {
       "actual": 19.0,
-      "predicted": 19.9
+      "predicted": 19.98
     },
     {
       "actual": 14.0,
@@ -1544,447 +1544,447 @@
     },
     {
       "actual": 19.0,
-      "predicted": 22.15
+      "predicted": 23.64
     },
     {
       "actual": 19.0,
-      "predicted": 19.38
+      "predicted": 19.36
     },
     {
       "actual": 28.0,
-      "predicted": 27.39
-    },
-    {
-      "actual": 26.0,
-      "predicted": 25.2
-    },
-    {
-      "actual": 23.0,
-      "predicted": 23.91
-    },
-    {
-      "actual": 31.0,
-      "predicted": 32.16
-    },
-    {
-      "actual": 20.0,
-      "predicted": 20.43
-    },
-    {
-      "actual": 18.0,
-      "predicted": 18.07
-    },
-    {
-      "actual": 21.0,
-      "predicted": 18.48
-    },
-    {
-      "actual": 16.0,
-      "predicted": 16.63
-    },
-    {
-      "actual": 17.0,
-      "predicted": 17.37
-    },
-    {
-      "actual": 13.0,
-      "predicted": 13.61
-    },
-    {
-      "actual": 14.0,
-      "predicted": 14.33
-    },
-    {
-      "actual": 23.0,
-      "predicted": 22.15
-    },
-    {
-      "actual": 18.0,
-      "predicted": 16.47
-    },
-    {
-      "actual": 29.0,
-      "predicted": 29.74
-    },
-    {
-      "actual": 16.0,
-      "predicted": 16.0
-    },
-    {
-      "actual": 26.0,
-      "predicted": 23.75
-    },
-    {
-      "actual": 26.0,
-      "predicted": 24.27
-    },
-    {
-      "actual": 22.0,
-      "predicted": 21.47
-    },
-    {
-      "actual": 22.0,
-      "predicted": 23.53
-    },
-    {
-      "actual": 23.0,
-      "predicted": 22.95
-    },
-    {
-      "actual": 16.0,
-      "predicted": 15.99
-    },
-    {
-      "actual": 14.0,
-      "predicted": 14.89
-    },
-    {
-      "actual": 16.0,
-      "predicted": 16.04
-    },
-    {
-      "actual": 14.0,
-      "predicted": 14.22
-    },
-    {
-      "actual": 20.0,
-      "predicted": 20.21
-    },
-    {
-      "actual": 18.0,
-      "predicted": 15.87
-    },
-    {
-      "actual": 26.0,
-      "predicted": 25.46
-    },
-    {
-      "actual": 30.0,
-      "predicted": 30.18
-    },
-    {
-      "actual": 21.0,
-      "predicted": 21.46
-    },
-    {
-      "actual": 20.0,
-      "predicted": 20.28
-    },
-    {
-      "actual": 24.0,
-      "predicted": 24.11
-    },
-    {
-      "actual": 20.0,
-      "predicted": 18.88
-    },
-    {
-      "actual": 20.0,
-      "predicted": 20.19
-    },
-    {
-      "actual": 21.0,
-      "predicted": 21.04
-    },
-    {
-      "actual": 21.0,
-      "predicted": 20.25
-    },
-    {
-      "actual": 26.0,
-      "predicted": 27.33
-    },
-    {
-      "actual": 17.0,
-      "predicted": 18.07
-    },
-    {
-      "actual": 29.0,
       "predicted": 25.03
     },
     {
-      "actual": 19.0,
-      "predicted": 18.47
-    },
-    {
-      "actual": 20.0,
-      "predicted": 20.06
-    },
-    {
-      "actual": 33.0,
-      "predicted": 43.64
-    },
-    {
-      "actual": 17.0,
-      "predicted": 16.59
-    },
-    {
-      "actual": 21.0,
-      "predicted": 21.45
-    },
-    {
-      "actual": 17.0,
-      "predicted": 16.85
-    },
-    {
-      "actual": 13.0,
-      "predicted": 13.19
-    },
-    {
-      "actual": 20.0,
-      "predicted": 20.89
-    },
-    {
-      "actual": 25.0,
-      "predicted": 24.84
-    },
-    {
-      "actual": 22.0,
-      "predicted": 21.6
-    },
-    {
-      "actual": 27.0,
-      "predicted": 26.6
-    },
-    {
-      "actual": 15.0,
-      "predicted": 14.46
-    },
-    {
-      "actual": 18.0,
-      "predicted": 17.94
-    },
-    {
-      "actual": 16.0,
-      "predicted": 15.09
-    },
-    {
-      "actual": 14.0,
-      "predicted": 14.5
-    },
-    {
-      "actual": 15.0,
-      "predicted": 14.9
-    },
-    {
-      "actual": 21.0,
-      "predicted": 21.13
-    },
-    {
-      "actual": 21.0,
-      "predicted": 21.09
-    },
-    {
-      "actual": 16.0,
-      "predicted": 15.06
-    },
-    {
-      "actual": 20.0,
-      "predicted": 20.06
-    },
-    {
-      "actual": 22.0,
-      "predicted": 22.86
+      "actual": 26.0,
+      "predicted": 24.69
     },
     {
       "actual": 23.0,
-      "predicted": 23.42
+      "predicted": 24.0
     },
     {
-      "actual": 19.0,
-      "predicted": 20.06
+      "actual": 31.0,
+      "predicted": 32.26
     },
     {
-      "actual": 15.0,
-      "predicted": 16.1
-    },
-    {
-      "actual": 17.0,
-      "predicted": 17.47
-    },
-    {
-      "actual": 17.0,
-      "predicted": 17.88
+      "actual": 20.0,
+      "predicted": 19.71
     },
     {
       "actual": 18.0,
-      "predicted": 17.4
-    },
-    {
-      "actual": 15.0,
-      "predicted": 14.13
-    },
-    {
-      "actual": 30.0,
-      "predicted": 28.7
-    },
-    {
-      "actual": 30.0,
-      "predicted": 29.2
-    },
-    {
-      "actual": 17.0,
-      "predicted": 17.51
+      "predicted": 20.04
     },
     {
       "actual": 21.0,
-      "predicted": 22.01
+      "predicted": 18.74
     },
     {
-      "actual": 12.0,
-      "predicted": 10.55
+      "actual": 16.0,
+      "predicted": 16.87
+    },
+    {
+      "actual": 17.0,
+      "predicted": 17.38
+    },
+    {
+      "actual": 13.0,
+      "predicted": 14.28
+    },
+    {
+      "actual": 14.0,
+      "predicted": 14.95
+    },
+    {
+      "actual": 23.0,
+      "predicted": 21.86
+    },
+    {
+      "actual": 18.0,
+      "predicted": 16.59
+    },
+    {
+      "actual": 29.0,
+      "predicted": 29.78
+    },
+    {
+      "actual": 16.0,
+      "predicted": 15.78
+    },
+    {
+      "actual": 26.0,
+      "predicted": 23.08
+    },
+    {
+      "actual": 26.0,
+      "predicted": 24.18
+    },
+    {
+      "actual": 22.0,
+      "predicted": 21.44
+    },
+    {
+      "actual": 22.0,
+      "predicted": 23.06
+    },
+    {
+      "actual": 23.0,
+      "predicted": 21.92
+    },
+    {
+      "actual": 16.0,
+      "predicted": 15.95
+    },
+    {
+      "actual": 14.0,
+      "predicted": 15.33
+    },
+    {
+      "actual": 16.0,
+      "predicted": 16.22
+    },
+    {
+      "actual": 14.0,
+      "predicted": 14.6
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.44
+    },
+    {
+      "actual": 18.0,
+      "predicted": 16.36
+    },
+    {
+      "actual": 26.0,
+      "predicted": 25.85
     },
     {
       "actual": 30.0,
       "predicted": 29.42
     },
     {
-      "actual": 13.0,
-      "predicted": 12.59
+      "actual": 21.0,
+      "predicted": 21.85
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.68
     },
     {
       "actual": 24.0,
-      "predicted": 25.7
+      "predicted": 24.12
     },
     {
-      "actual": 16.0,
-      "predicted": 15.24
+      "actual": 20.0,
+      "predicted": 19.13
     },
     {
-      "actual": 18.0,
-      "predicted": 17.78
+      "actual": 20.0,
+      "predicted": 21.34
     },
     {
-      "actual": 15.0,
-      "predicted": 15.74
+      "actual": 21.0,
+      "predicted": 22.37
     },
     {
-      "actual": 16.0,
-      "predicted": 14.56
-    },
-    {
-      "actual": 24.0,
-      "predicted": 24.38
-    },
-    {
-      "actual": 24.0,
-      "predicted": 24.41
+      "actual": 21.0,
+      "predicted": 20.27
     },
     {
       "actual": 26.0,
-      "predicted": 24.7
+      "predicted": 27.29
     },
     {
-      "actual": 18.0,
-      "predicted": 18.57
+      "actual": 17.0,
+      "predicted": 17.8
     },
     {
-      "actual": 18.0,
-      "predicted": 18.96
-    },
-    {
-      "actual": 18.0,
-      "predicted": 18.22
-    },
-    {
-      "actual": 20.0,
-      "predicted": 20.75
-    },
-    {
-      "actual": 24.0,
-      "predicted": 23.2
-    },
-    {
-      "actual": 13.0,
-      "predicted": 13.41
-    },
-    {
-      "actual": 16.0,
-      "predicted": 16.28
-    },
-    {
-      "actual": 14.0,
-      "predicted": 15.56
-    },
-    {
-      "actual": 21.0,
-      "predicted": 22.44
-    },
-    {
-      "actual": 24.0,
-      "predicted": 23.55
-    },
-    {
-      "actual": 30.0,
-      "predicted": 27.89
-    },
-    {
-      "actual": 33.0,
-      "predicted": 30.87
-    },
-    {
-      "actual": 21.0,
-      "predicted": 20.91
-    },
-    {
-      "actual": 21.0,
-      "predicted": 21.73
+      "actual": 29.0,
+      "predicted": 25.59
     },
     {
       "actual": 19.0,
-      "predicted": 18.81
+      "predicted": 18.54
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.76
+    },
+    {
+      "actual": 33.0,
+      "predicted": 43.26
+    },
+    {
+      "actual": 17.0,
+      "predicted": 16.62
+    },
+    {
+      "actual": 21.0,
+      "predicted": 21.37
+    },
+    {
+      "actual": 17.0,
+      "predicted": 16.73
+    },
+    {
+      "actual": 13.0,
+      "predicted": 13.5
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.96
     },
     {
       "actual": 25.0,
-      "predicted": 28.35
+      "predicted": 25.15
     },
     {
-      "actual": 29.0,
-      "predicted": 31.34
-    },
-    {
-      "actual": 20.0,
-      "predicted": 20.01
-    },
-    {
-      "actual": 29.0,
-      "predicted": 29.21
-    },
-    {
-      "actual": 17.0,
-      "predicted": 15.55
-    },
-    {
-      "actual": 21.0,
-      "predicted": 22.16
-    },
-    {
-      "actual": 20.0,
-      "predicted": 20.24
+      "actual": 22.0,
+      "predicted": 21.53
     },
     {
       "actual": 27.0,
-      "predicted": 26.69
+      "predicted": 27.61
     },
     {
-      "actual": 17.0,
-      "predicted": 16.97
-    },
-    {
-      "actual": 17.0,
-      "predicted": 18.41
-    },
-    {
-      "actual": 21.0,
-      "predicted": 20.7
+      "actual": 15.0,
+      "predicted": 14.38
     },
     {
       "actual": 18.0,
-      "predicted": 17.45
+      "predicted": 17.98
+    },
+    {
+      "actual": 16.0,
+      "predicted": 15.2
+    },
+    {
+      "actual": 14.0,
+      "predicted": 14.36
+    },
+    {
+      "actual": 15.0,
+      "predicted": 14.89
+    },
+    {
+      "actual": 21.0,
+      "predicted": 21.31
+    },
+    {
+      "actual": 21.0,
+      "predicted": 20.78
+    },
+    {
+      "actual": 16.0,
+      "predicted": 15.45
     },
     {
       "actual": 20.0,
-      "predicted": 20.19
+      "predicted": 19.69
+    },
+    {
+      "actual": 22.0,
+      "predicted": 23.44
+    },
+    {
+      "actual": 23.0,
+      "predicted": 22.99
+    },
+    {
+      "actual": 19.0,
+      "predicted": 21.29
+    },
+    {
+      "actual": 15.0,
+      "predicted": 16.32
+    },
+    {
+      "actual": 17.0,
+      "predicted": 16.8
+    },
+    {
+      "actual": 17.0,
+      "predicted": 18.05
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.49
+    },
+    {
+      "actual": 15.0,
+      "predicted": 14.62
+    },
+    {
+      "actual": 30.0,
+      "predicted": 28.97
+    },
+    {
+      "actual": 30.0,
+      "predicted": 24.38
+    },
+    {
+      "actual": 17.0,
+      "predicted": 17.52
+    },
+    {
+      "actual": 21.0,
+      "predicted": 22.09
+    },
+    {
+      "actual": 12.0,
+      "predicted": 10.81
+    },
+    {
+      "actual": 30.0,
+      "predicted": 28.83
+    },
+    {
+      "actual": 13.0,
+      "predicted": 12.77
+    },
+    {
+      "actual": 24.0,
+      "predicted": 25.46
+    },
+    {
+      "actual": 16.0,
+      "predicted": 14.82
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.69
+    },
+    {
+      "actual": 15.0,
+      "predicted": 15.5
+    },
+    {
+      "actual": 16.0,
+      "predicted": 14.63
+    },
+    {
+      "actual": 24.0,
+      "predicted": 24.28
+    },
+    {
+      "actual": 24.0,
+      "predicted": 25.12
+    },
+    {
+      "actual": 26.0,
+      "predicted": 25.26
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.28
+    },
+    {
+      "actual": 18.0,
+      "predicted": 20.08
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.8
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.63
+    },
+    {
+      "actual": 24.0,
+      "predicted": 22.7
+    },
+    {
+      "actual": 13.0,
+      "predicted": 14.28
+    },
+    {
+      "actual": 16.0,
+      "predicted": 15.64
+    },
+    {
+      "actual": 14.0,
+      "predicted": 15.01
+    },
+    {
+      "actual": 21.0,
+      "predicted": 22.77
+    },
+    {
+      "actual": 24.0,
+      "predicted": 24.14
+    },
+    {
+      "actual": 30.0,
+      "predicted": 25.36
+    },
+    {
+      "actual": 33.0,
+      "predicted": 30.71
+    },
+    {
+      "actual": 21.0,
+      "predicted": 20.85
+    },
+    {
+      "actual": 21.0,
+      "predicted": 21.81
+    },
+    {
+      "actual": 19.0,
+      "predicted": 18.66
+    },
+    {
+      "actual": 25.0,
+      "predicted": 28.23
+    },
+    {
+      "actual": 29.0,
+      "predicted": 31.53
+    },
+    {
+      "actual": 20.0,
+      "predicted": 19.99
+    },
+    {
+      "actual": 29.0,
+      "predicted": 27.74
+    },
+    {
+      "actual": 17.0,
+      "predicted": 15.88
+    },
+    {
+      "actual": 21.0,
+      "predicted": 22.68
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.45
+    },
+    {
+      "actual": 27.0,
+      "predicted": 26.45
+    },
+    {
+      "actual": 17.0,
+      "predicted": 16.78
+    },
+    {
+      "actual": 17.0,
+      "predicted": 19.07
+    },
+    {
+      "actual": 21.0,
+      "predicted": 21.82
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.47
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.97
     },
     {
       "actual": 17.0,
@@ -1992,7 +1992,7 @@
     },
     {
       "actual": 21.0,
-      "predicted": 19.42
+      "predicted": 19.43
     },
     {
       "actual": 18.0,
@@ -2000,57 +2000,57 @@
     },
     {
       "actual": 24.0,
-      "predicted": 25.59
+      "predicted": 25.71
     },
     {
       "actual": 13.0,
-      "predicted": 12.97
+      "predicted": 12.79
     },
     {
       "actual": 18.0,
-      "predicted": 17.29
+      "predicted": 16.31
     }
   ],
   "residual_distribution": [
     {
       "bucket": "<= -5",
-      "count": 64
+      "count": 68
     },
     {
       "bucket": "-5 to -3",
-      "count": 129
+      "count": 180
     },
     {
       "bucket": "-3 to -2",
-      "count": 280
+      "count": 387
     },
     {
       "bucket": "-2 to -1",
-      "count": 964
+      "count": 1123
     },
     {
       "bucket": "-1 to 0",
-      "count": 3434
+      "count": 3051
     },
     {
       "bucket": "0 to 1",
-      "count": 3599
+      "count": 3265
     },
     {
       "bucket": "1 to 2",
-      "count": 892
+      "count": 1134
     },
     {
       "bucket": "2 to 3",
-      "count": 235
+      "count": 329
     },
     {
       "bucket": "3 to 5",
-      "count": 140
+      "count": 191
     },
     {
       "bucket": "> 5",
-      "count": 53
+      "count": 62
     }
   ],
   "valid_options": {
