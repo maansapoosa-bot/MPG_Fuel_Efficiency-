@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Menu, X, TrendingUp } from 'lucide-react';
 import { useMetadata } from './hooks/useMetadata';
-import { LoadingScreen, ErrorScreen } from './components/UI';
 
 import LandingPage     from './pages/LandingPage';
 import PredictorPage   from './pages/PredictorPage';
@@ -106,25 +105,71 @@ function Navbar({ current, onNavigate, metrics }: NavbarProps) {
 }
 
 export default function App() {
-  const { metadata, loading, error, slow } = useMetadata();
+  const { metadata, loading, error, attempt, elapsed, progress } = useMetadata();
   const [page, setPage] = useState<Page>('home');
 
-  if (loading) return <LoadingScreen message={slow ? 'Waking up server… first load takes ~30s on free tier.' : 'Loading AutoMPG…'} />;
+  if (loading) return (
+    <div style={{
+      display: 'flex', alignItems: 'center', justifyContent: 'center',
+      height: '100vh', flexDirection: 'column', gap: '1.5rem',
+      background: 'var(--bg)', padding: '2rem', textAlign: 'center',
+    }}>
+      {/* Logo */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
+        <div style={{ width: 36, height: 36, background: 'var(--orange)', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="22,7 13.5,15.5 8.5,10.5 2,17" /><polyline points="16,7 22,7 22,13" />
+          </svg>
+        </div>
+        <span style={{ fontWeight: 800, fontSize: '1.1rem', letterSpacing: '-.02em' }}>AutoMPG</span>
+      </div>
+
+      {/* Progress bar */}
+      <div style={{ width: '100%', maxWidth: 320 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.75rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
+          <span>{elapsed < 4 ? 'Connecting…' : 'Waking up server…'}</span>
+          <span>{elapsed}s</span>
+        </div>
+        <div style={{ height: 4, background: 'var(--surface3)', borderRadius: 99, overflow: 'hidden' }}>
+          <div style={{
+            height: '100%', background: 'var(--orange)', borderRadius: 99,
+            width: `${progress}%`, transition: 'width 1s linear',
+          }} />
+        </div>
+      </div>
+
+      {/* Message */}
+      <div style={{ maxWidth: 300 }}>
+        {elapsed < 4 ? (
+          <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>Loading model data…</p>
+        ) : (
+          <>
+            <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
+              The server is starting up. This takes <strong style={{ color: 'var(--text)' }}>20–40 seconds</strong> on the first visit.
+            </p>
+            {attempt > 1 && (
+              <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                Retry {attempt - 1} of {4}…
+              </p>
+            )}
+          </>
+        )}
+      </div>
+    </div>
+  );
 
   if (error || !metadata) {
     return (
-      <ErrorScreen
-        title="Cannot connect to backend"
-        message="Make sure the FastAPI server is running on port 8000."
-        action={
-          <div style={{
-            background: 'var(--surface)', border: '1px solid var(--border)',
-            borderRadius: 6, padding: '0.6rem 1.25rem', fontFamily: 'monospace', fontSize: '0.825rem',
-          }}>
-            cd backend && uvicorn app.main:app --port 8000
-          </div>
-        }
-      />
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh', flexDirection: 'column', gap: '1rem', padding: '2rem', textAlign: 'center', background: 'var(--bg)' }}>
+        <div style={{ fontSize: '2rem' }}>⚠</div>
+        <h2>Server unavailable</h2>
+        <p style={{ maxWidth: 360, color: 'var(--text-muted)', fontSize: '0.875rem' }}>
+          The backend server could not be reached. Please wait a moment and refresh the page.
+        </p>
+        <button className="btn btn-primary" onClick={() => window.location.reload()}>
+          Retry
+        </button>
+      </div>
     );
   }
 
