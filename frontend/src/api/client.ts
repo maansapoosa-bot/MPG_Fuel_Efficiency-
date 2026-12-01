@@ -38,3 +38,4 @@ export const compareVehicles  = (b: CompareRequest)       => post<CompareRespons
 export const calcFuelCost     = (b: FuelCostRequest)      => post<FuelCostResponse>('/fuel-cost', b);
 export const estimateTrip     = (b: TripEstimateRequest)  => post<TripEstimateResponse>('/trip-estimate', b);
 export const checkHealth      = ()                        => get<{ status: string }>('/health');
+# Tue Dec  1 11:25:33 IST 2026
