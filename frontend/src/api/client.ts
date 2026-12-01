@@ -7,14 +7,13 @@ import type {
   TripEstimateRequest, TripEstimateResponse,
 } from '../types';
 
-// In production (Vercel), set VITE_API_URL to your Render backend URL.
-// Locally it falls back to localhost:8000.
-const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000';
+// Use env var if set, otherwise use the production Render URL
+const BASE_URL = import.meta.env.VITE_API_URL || 'https://mpg-fuel-efficiency.onrender.com';
 
 const api = axios.create({
   baseURL: BASE_URL,
   headers: { 'Content-Type': 'application/json' },
-  timeout: 90_000,  // 90s — covers worst-case Render free tier cold start
+  timeout: 90_000,
 });
 
 function extractMessage(err: unknown): string {
@@ -38,4 +37,3 @@ export const compareVehicles  = (b: CompareRequest)       => post<CompareRespons
 export const calcFuelCost     = (b: FuelCostRequest)      => post<FuelCostResponse>('/fuel-cost', b);
 export const estimateTrip     = (b: TripEstimateRequest)  => post<TripEstimateResponse>('/trip-estimate', b);
 export const checkHealth      = ()                        => get<{ status: string }>('/health');
-# Tue Dec  1 11:25:33 IST 2026
