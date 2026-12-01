@@ -40,8 +40,8 @@ app.add_middleware(
         "http://localhost:3000",
         "http://127.0.0.1:5173",
         "http://127.0.0.1:3000",
-        "https://*.vercel.app",          # Vercel preview deployments
-        "https://mpg-fuel-efficiency.vercel.app",  # update with your actual domain
+        "https://mpg-fuel-efficiency-xx3z.vercel.app",
+        "https://mpg-fuel-efficiency.vercel.app",
     ],
     allow_credentials=True,
     allow_methods=["*"],
