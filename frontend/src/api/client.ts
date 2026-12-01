@@ -7,10 +7,14 @@ import type {
   TripEstimateRequest, TripEstimateResponse,
 } from '../types';
 
+// In production (Vercel), set VITE_API_URL to your Render backend URL.
+// Locally it falls back to localhost:8000.
+const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000';
+
 const api = axios.create({
-  baseURL: 'http://localhost:8000',
+  baseURL: BASE_URL,
   headers: { 'Content-Type': 'application/json' },
-  timeout: 15_000,
+  timeout: 30_000,
 });
 
 function extractMessage(err: unknown): string {
