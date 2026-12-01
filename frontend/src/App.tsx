@@ -106,10 +106,10 @@ function Navbar({ current, onNavigate, metrics }: NavbarProps) {
 }
 
 export default function App() {
-  const { metadata, loading, error } = useMetadata();
+  const { metadata, loading, error, slow } = useMetadata();
   const [page, setPage] = useState<Page>('home');
 
-  if (loading) return <LoadingScreen message="Loading AutoMPG…" />;
+  if (loading) return <LoadingScreen message={slow ? 'Waking up server… first load takes ~30s on free tier.' : 'Loading AutoMPG…'} />;
 
   if (error || !metadata) {
     return (
