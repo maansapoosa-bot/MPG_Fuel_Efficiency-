@@ -1,0 +1,2923 @@
+{
+  "model_name": "Tuned Random Forest Regressor",
+  "target_variable": "combined_mpg (EPA Combined MPG)",
+  "hyperparameters": {
+    "n_estimators": 300,
+    "max_depth": 30,
+    "min_samples_split": 10,
+    "min_samples_leaf": 1,
+    "cv_rmse": 1.4394
+  },
+  "dataset_summary": {
+    "source": "EPA Fuel Economy Dataset (vehicles.csv)",
+    "raw_records": 50744,
+    "conventional_records": 48946,
+    "train_records": 39156,
+    "test_records": 9790,
+    "input_features_count": 7,
+    "encoded_features_count": 89,
+    "avg_combined_mpg": 20.75,
+    "median_combined_mpg": 20.0,
+    "min_combined_mpg": 7,
+    "max_combined_mpg": 59
+  },
+  "metrics": {
+    "mae": 0.8679,
+    "rmse": 1.4477,
+    "r2": 0.9337,
+    "within_2_mpg_pct": 90.84,
+    "within_3_mpg_pct": 96.06
+  },
+  "model_comparison": [
+    {
+      "model": "Random Forest (Tuned)",
+      "mae": 0.8679,
+      "rmse": 1.4477,
+      "r2": 0.9337,
+      "is_active": true
+    },
+    {
+      "model": "Random Forest (Baseline)",
+      "mae": 0.8523,
+      "rmse": 1.4965,
+      "r2": 0.9292,
+      "is_active": false
+    },
+    {
+      "model": "XGBoost",
+      "mae": 1.1534,
+      "rmse": 1.6402,
+      "r2": 0.9149,
+      "is_active": false
+    },
+    {
+      "model": "Gradient Boosting",
+      "mae": 1.5268,
+      "rmse": 2.1061,
+      "r2": 0.8597,
+      "is_active": false
+    },
+    {
+      "model": "Linear Regression",
+      "mae": 1.7985,
+      "rmse": 2.6316,
+      "r2": 0.781,
+      "is_active": false
+    }
+  ],
+  "grouped_feature_importance": [
+    {
+      "feature": "Engine Displacement",
+      "importance": 0.635359,
+      "percentage": 63.54
+    },
+    {
+      "feature": "Model Year",
+      "importance": 0.133478,
+      "percentage": 13.35
+    },
+    {
+      "feature": "Transmission",
+      "importance": 0.099715,
+      "percentage": 9.97
+    },
+    {
+      "feature": "Vehicle Class",
+      "importance": 0.051791,
+      "percentage": 5.18
+    },
+    {
+      "feature": "Drivetrain",
+      "importance": 0.038335,
+      "percentage": 3.83
+    },
+    {
+      "feature": "Fuel Type",
+      "importance": 0.031098,
+      "percentage": 3.11
+    },
+    {
+      "feature": "Engine Cylinders",
+      "importance": 0.010224,
+      "percentage": 1.02
+    }
+  ],
+  "top_encoded_features": [
+    {
+      "feature": "Engine Displacement",
+      "raw_feature": "numerical__engine_displacement_liters",
+      "group": "Engine Displacement",
+      "importance": 0.635359,
+      "percentage": 63.54
+    },
+    {
+      "feature": "Model Year",
+      "raw_feature": "numerical__model_year",
+      "group": "Model Year",
+      "importance": 0.133478,
+      "percentage": 13.35
+    },
+    {
+      "feature": "Transmission: Automatic (variable gear ratios)",
+      "raw_feature": "categorical__transmission_type_Automatic (variable gear ratios)",
+      "group": "Transmission",
+      "importance": 0.03557,
+      "percentage": 3.56
+    },
+    {
+      "feature": "Drivetrain: Front-Wheel Drive",
+      "raw_feature": "categorical__drivetrain_Front-Wheel Drive",
+      "group": "Drivetrain",
+      "importance": 0.024666,
+      "percentage": 2.47
+    },
+    {
+      "feature": "Fuel Type: Diesel",
+      "raw_feature": "categorical__primary_fuel_type_Diesel",
+      "group": "Fuel Type",
+      "importance": 0.023071,
+      "percentage": 2.31
+    },
+    {
+      "feature": "Transmission: Automatic (AV-S6)",
+      "raw_feature": "categorical__transmission_type_Automatic (AV-S6)",
+      "group": "Transmission",
+      "importance": 0.016717,
+      "percentage": 1.67
+    },
+    {
+      "feature": "Vehicle Class: Midsize Cars",
+      "raw_feature": "categorical__vehicle_class_Midsize Cars",
+      "group": "Vehicle Class",
+      "importance": 0.011753,
+      "percentage": 1.18
+    },
+    {
+      "feature": "Engine Cylinders",
+      "raw_feature": "numerical__engine_cylinders",
+      "group": "Engine Cylinders",
+      "importance": 0.010224,
+      "percentage": 1.02
+    },
+    {
+      "feature": "Transmission: Automatic (AM-S6)",
+      "raw_feature": "categorical__transmission_type_Automatic (AM-S6)",
+      "group": "Transmission",
+      "importance": 0.009551,
+      "percentage": 0.96
+    },
+    {
+      "feature": "Transmission: Automatic (AM6)",
+      "raw_feature": "categorical__transmission_type_Automatic (AM6)",
+      "group": "Transmission",
+      "importance": 0.007836,
+      "percentage": 0.78
+    },
+    {
+      "feature": "Vehicle Class: Large Cars",
+      "raw_feature": "categorical__vehicle_class_Large Cars",
+      "group": "Vehicle Class",
+      "importance": 0.007203,
+      "percentage": 0.72
+    },
+    {
+      "feature": "Vehicle Class: Compact Cars",
+      "raw_feature": "categorical__vehicle_class_Compact Cars",
+      "group": "Vehicle Class",
+      "importance": 0.006905,
+      "percentage": 0.69
+    },
+    {
+      "feature": "Fuel Type: Regular Gasoline",
+      "raw_feature": "categorical__primary_fuel_type_Regular Gasoline",
+      "group": "Fuel Type",
+      "importance": 0.004424,
+      "percentage": 0.44
+    },
+    {
+      "feature": "Transmission: Manual 5-spd",
+      "raw_feature": "categorical__transmission_type_Manual 5-spd",
+      "group": "Transmission",
+      "importance": 0.004083,
+      "percentage": 0.41
+    },
+    {
+      "feature": "Transmission: Automatic 3-spd",
+      "raw_feature": "categorical__transmission_type_Automatic 3-spd",
+      "group": "Transmission",
+      "importance": 0.00374,
+      "percentage": 0.37
+    }
+  ],
+  "actual_vs_predicted_sample": [
+    {
+      "actual": 32.0,
+      "predicted": 33.21
+    },
+    {
+      "actual": 24.0,
+      "predicted": 22.96
+    },
+    {
+      "actual": 43.0,
+      "predicted": 33.28
+    },
+    {
+      "actual": 29.0,
+      "predicted": 28.97
+    },
+    {
+      "actual": 23.0,
+      "predicted": 24.67
+    },
+    {
+      "actual": 23.0,
+      "predicted": 22.55
+    },
+    {
+      "actual": 22.0,
+      "predicted": 21.85
+    },
+    {
+      "actual": 15.0,
+      "predicted": 14.5
+    },
+    {
+      "actual": 24.0,
+      "predicted": 23.87
+    },
+    {
+      "actual": 18.0,
+      "predicted": 20.09
+    },
+    {
+      "actual": 20.0,
+      "predicted": 19.27
+    },
+    {
+      "actual": 23.0,
+      "predicted": 26.79
+    },
+    {
+      "actual": 12.0,
+      "predicted": 12.32
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.15
+    },
+    {
+      "actual": 18.0,
+      "predicted": 20.57
+    },
+    {
+      "actual": 19.0,
+      "predicted": 18.05
+    },
+    {
+      "actual": 15.0,
+      "predicted": 15.63
+    },
+    {
+      "actual": 19.0,
+      "predicted": 18.09
+    },
+    {
+      "actual": 25.0,
+      "predicted": 27.16
+    },
+    {
+      "actual": 22.0,
+      "predicted": 23.82
+    },
+    {
+      "actual": 28.0,
+      "predicted": 27.23
+    },
+    {
+      "actual": 15.0,
+      "predicted": 15.66
+    },
+    {
+      "actual": 20.0,
+      "predicted": 18.98
+    },
+    {
+      "actual": 17.0,
+      "predicted": 16.11
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.98
+    },
+    {
+      "actual": 22.0,
+      "predicted": 21.86
+    },
+    {
+      "actual": 19.0,
+      "predicted": 18.68
+    },
+    {
+      "actual": 28.0,
+      "predicted": 29.04
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.08
+    },
+    {
+      "actual": 18.0,
+      "predicted": 16.9
+    },
+    {
+      "actual": 20.0,
+      "predicted": 19.74
+    },
+    {
+      "actual": 19.0,
+      "predicted": 18.84
+    },
+    {
+      "actual": 39.0,
+      "predicted": 37.77
+    },
+    {
+      "actual": 19.0,
+      "predicted": 18.7
+    },
+    {
+      "actual": 14.0,
+      "predicted": 13.32
+    },
+    {
+      "actual": 29.0,
+      "predicted": 30.2
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.93
+    },
+    {
+      "actual": 16.0,
+      "predicted": 15.97
+    },
+    {
+      "actual": 21.0,
+      "predicted": 25.01
+    },
+    {
+      "actual": 26.0,
+      "predicted": 25.55
+    },
+    {
+      "actual": 16.0,
+      "predicted": 17.77
+    },
+    {
+      "actual": 13.0,
+      "predicted": 12.84
+    },
+    {
+      "actual": 16.0,
+      "predicted": 17.06
+    },
+    {
+      "actual": 20.0,
+      "predicted": 19.99
+    },
+    {
+      "actual": 16.0,
+      "predicted": 16.53
+    },
+    {
+      "actual": 19.0,
+      "predicted": 18.76
+    },
+    {
+      "actual": 24.0,
+      "predicted": 22.28
+    },
+    {
+      "actual": 22.0,
+      "predicted": 22.6
+    },
+    {
+      "actual": 17.0,
+      "predicted": 15.79
+    },
+    {
+      "actual": 21.0,
+      "predicted": 23.84
+    },
+    {
+      "actual": 13.0,
+      "predicted": 13.98
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.02
+    },
+    {
+      "actual": 15.0,
+      "predicted": 14.23
+    },
+    {
+      "actual": 16.0,
+      "predicted": 15.52
+    },
+    {
+      "actual": 21.0,
+      "predicted": 21.04
+    },
+    {
+      "actual": 17.0,
+      "predicted": 16.97
+    },
+    {
+      "actual": 24.0,
+      "predicted": 22.02
+    },
+    {
+      "actual": 20.0,
+      "predicted": 18.28
+    },
+    {
+      "actual": 24.0,
+      "predicted": 23.9
+    },
+    {
+      "actual": 30.0,
+      "predicted": 30.3
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.0
+    },
+    {
+      "actual": 25.0,
+      "predicted": 24.7
+    },
+    {
+      "actual": 17.0,
+      "predicted": 20.56
+    },
+    {
+      "actual": 24.0,
+      "predicted": 25.27
+    },
+    {
+      "actual": 21.0,
+      "predicted": 19.2
+    },
+    {
+      "actual": 19.0,
+      "predicted": 19.1
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.89
+    },
+    {
+      "actual": 33.0,
+      "predicted": 31.11
+    },
+    {
+      "actual": 29.0,
+      "predicted": 27.49
+    },
+    {
+      "actual": 16.0,
+      "predicted": 16.06
+    },
+    {
+      "actual": 17.0,
+      "predicted": 17.04
+    },
+    {
+      "actual": 24.0,
+      "predicted": 23.75
+    },
+    {
+      "actual": 14.0,
+      "predicted": 14.03
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.11
+    },
+    {
+      "actual": 15.0,
+      "predicted": 14.81
+    },
+    {
+      "actual": 23.0,
+      "predicted": 23.54
+    },
+    {
+      "actual": 17.0,
+      "predicted": 16.76
+    },
+    {
+      "actual": 17.0,
+      "predicted": 17.01
+    },
+    {
+      "actual": 21.0,
+      "predicted": 20.4
+    },
+    {
+      "actual": 20.0,
+      "predicted": 19.28
+    },
+    {
+      "actual": 24.0,
+      "predicted": 24.13
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.57
+    },
+    {
+      "actual": 17.0,
+      "predicted": 17.49
+    },
+    {
+      "actual": 24.0,
+      "predicted": 23.79
+    },
+    {
+      "actual": 21.0,
+      "predicted": 20.9
+    },
+    {
+      "actual": 15.0,
+      "predicted": 15.63
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.69
+    },
+    {
+      "actual": 16.0,
+      "predicted": 15.44
+    },
+    {
+      "actual": 17.0,
+      "predicted": 18.63
+    },
+    {
+      "actual": 15.0,
+      "predicted": 15.48
+    },
+    {
+      "actual": 19.0,
+      "predicted": 18.96
+    },
+    {
+      "actual": 9.0,
+      "predicted": 8.77
+    },
+    {
+      "actual": 18.0,
+      "predicted": 24.06
+    },
+    {
+      "actual": 24.0,
+      "predicted": 24.94
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.92
+    },
+    {
+      "actual": 15.0,
+      "predicted": 14.86
+    },
+    {
+      "actual": 23.0,
+      "predicted": 22.79
+    },
+    {
+      "actual": 21.0,
+      "predicted": 20.16
+    },
+    {
+      "actual": 17.0,
+      "predicted": 16.7
+    },
+    {
+      "actual": 13.0,
+      "predicted": 15.25
+    },
+    {
+      "actual": 17.0,
+      "predicted": 17.68
+    },
+    {
+      "actual": 34.0,
+      "predicted": 34.94
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.77
+    },
+    {
+      "actual": 15.0,
+      "predicted": 14.56
+    },
+    {
+      "actual": 22.0,
+      "predicted": 22.95
+    },
+    {
+      "actual": 28.0,
+      "predicted": 27.27
+    },
+    {
+      "actual": 16.0,
+      "predicted": 15.42
+    },
+    {
+      "actual": 18.0,
+      "predicted": 21.88
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.0
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.72
+    },
+    {
+      "actual": 23.0,
+      "predicted": 23.03
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.5
+    },
+    {
+      "actual": 16.0,
+      "predicted": 18.29
+    },
+    {
+      "actual": 29.0,
+      "predicted": 28.3
+    },
+    {
+      "actual": 21.0,
+      "predicted": 20.22
+    },
+    {
+      "actual": 31.0,
+      "predicted": 29.94
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.17
+    },
+    {
+      "actual": 27.0,
+      "predicted": 26.69
+    },
+    {
+      "actual": 12.0,
+      "predicted": 12.04
+    },
+    {
+      "actual": 27.0,
+      "predicted": 28.24
+    },
+    {
+      "actual": 14.0,
+      "predicted": 13.62
+    },
+    {
+      "actual": 25.0,
+      "predicted": 23.33
+    },
+    {
+      "actual": 30.0,
+      "predicted": 28.75
+    },
+    {
+      "actual": 22.0,
+      "predicted": 23.58
+    },
+    {
+      "actual": 28.0,
+      "predicted": 28.03
+    },
+    {
+      "actual": 20.0,
+      "predicted": 22.23
+    },
+    {
+      "actual": 12.0,
+      "predicted": 11.34
+    },
+    {
+      "actual": 21.0,
+      "predicted": 22.53
+    },
+    {
+      "actual": 28.0,
+      "predicted": 26.73
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.02
+    },
+    {
+      "actual": 15.0,
+      "predicted": 15.35
+    },
+    {
+      "actual": 20.0,
+      "predicted": 19.86
+    },
+    {
+      "actual": 39.0,
+      "predicted": 39.49
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.97
+    },
+    {
+      "actual": 17.0,
+      "predicted": 16.95
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.71
+    },
+    {
+      "actual": 31.0,
+      "predicted": 29.13
+    },
+    {
+      "actual": 26.0,
+      "predicted": 25.76
+    },
+    {
+      "actual": 16.0,
+      "predicted": 16.66
+    },
+    {
+      "actual": 17.0,
+      "predicted": 16.96
+    },
+    {
+      "actual": 23.0,
+      "predicted": 22.89
+    },
+    {
+      "actual": 27.0,
+      "predicted": 26.83
+    },
+    {
+      "actual": 22.0,
+      "predicted": 23.59
+    },
+    {
+      "actual": 25.0,
+      "predicted": 25.87
+    },
+    {
+      "actual": 20.0,
+      "predicted": 19.23
+    },
+    {
+      "actual": 30.0,
+      "predicted": 28.31
+    },
+    {
+      "actual": 27.0,
+      "predicted": 25.79
+    },
+    {
+      "actual": 23.0,
+      "predicted": 23.66
+    },
+    {
+      "actual": 29.0,
+      "predicted": 28.1
+    },
+    {
+      "actual": 28.0,
+      "predicted": 29.21
+    },
+    {
+      "actual": 21.0,
+      "predicted": 19.42
+    },
+    {
+      "actual": 16.0,
+      "predicted": 16.56
+    },
+    {
+      "actual": 18.0,
+      "predicted": 19.04
+    },
+    {
+      "actual": 14.0,
+      "predicted": 14.32
+    },
+    {
+      "actual": 18.0,
+      "predicted": 16.86
+    },
+    {
+      "actual": 21.0,
+      "predicted": 20.83
+    },
+    {
+      "actual": 22.0,
+      "predicted": 22.65
+    },
+    {
+      "actual": 14.0,
+      "predicted": 15.4
+    },
+    {
+      "actual": 13.0,
+      "predicted": 12.73
+    },
+    {
+      "actual": 35.0,
+      "predicted": 33.47
+    },
+    {
+      "actual": 15.0,
+      "predicted": 15.08
+    },
+    {
+      "actual": 21.0,
+      "predicted": 20.7
+    },
+    {
+      "actual": 22.0,
+      "predicted": 20.86
+    },
+    {
+      "actual": 16.0,
+      "predicted": 16.07
+    },
+    {
+      "actual": 19.0,
+      "predicted": 19.44
+    },
+    {
+      "actual": 22.0,
+      "predicted": 21.39
+    },
+    {
+      "actual": 15.0,
+      "predicted": 16.72
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.16
+    },
+    {
+      "actual": 22.0,
+      "predicted": 24.3
+    },
+    {
+      "actual": 17.0,
+      "predicted": 16.82
+    },
+    {
+      "actual": 23.0,
+      "predicted": 24.11
+    },
+    {
+      "actual": 15.0,
+      "predicted": 14.97
+    },
+    {
+      "actual": 26.0,
+      "predicted": 25.83
+    },
+    {
+      "actual": 19.0,
+      "predicted": 18.39
+    },
+    {
+      "actual": 34.0,
+      "predicted": 33.52
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.48
+    },
+    {
+      "actual": 13.0,
+      "predicted": 13.96
+    },
+    {
+      "actual": 24.0,
+      "predicted": 23.86
+    },
+    {
+      "actual": 33.0,
+      "predicted": 34.8
+    },
+    {
+      "actual": 30.0,
+      "predicted": 29.33
+    },
+    {
+      "actual": 34.0,
+      "predicted": 34.11
+    },
+    {
+      "actual": 32.0,
+      "predicted": 29.1
+    },
+    {
+      "actual": 17.0,
+      "predicted": 15.96
+    },
+    {
+      "actual": 25.0,
+      "predicted": 24.14
+    },
+    {
+      "actual": 20.0,
+      "predicted": 19.98
+    },
+    {
+      "actual": 19.0,
+      "predicted": 18.91
+    },
+    {
+      "actual": 20.0,
+      "predicted": 19.98
+    },
+    {
+      "actual": 23.0,
+      "predicted": 22.67
+    },
+    {
+      "actual": 26.0,
+      "predicted": 26.34
+    },
+    {
+      "actual": 17.0,
+      "predicted": 16.47
+    },
+    {
+      "actual": 21.0,
+      "predicted": 20.66
+    },
+    {
+      "actual": 15.0,
+      "predicted": 14.47
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.24
+    },
+    {
+      "actual": 27.0,
+      "predicted": 22.91
+    },
+    {
+      "actual": 13.0,
+      "predicted": 13.14
+    },
+    {
+      "actual": 23.0,
+      "predicted": 21.85
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.09
+    },
+    {
+      "actual": 26.0,
+      "predicted": 25.31
+    },
+    {
+      "actual": 22.0,
+      "predicted": 21.6
+    },
+    {
+      "actual": 16.0,
+      "predicted": 16.33
+    },
+    {
+      "actual": 18.0,
+      "predicted": 16.15
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.83
+    },
+    {
+      "actual": 23.0,
+      "predicted": 22.13
+    },
+    {
+      "actual": 21.0,
+      "predicted": 21.42
+    },
+    {
+      "actual": 36.0,
+      "predicted": 34.87
+    },
+    {
+      "actual": 23.0,
+      "predicted": 23.06
+    },
+    {
+      "actual": 25.0,
+      "predicted": 24.76
+    },
+    {
+      "actual": 23.0,
+      "predicted": 22.1
+    },
+    {
+      "actual": 24.0,
+      "predicted": 23.98
+    },
+    {
+      "actual": 21.0,
+      "predicted": 20.98
+    },
+    {
+      "actual": 19.0,
+      "predicted": 18.64
+    },
+    {
+      "actual": 21.0,
+      "predicted": 20.51
+    },
+    {
+      "actual": 21.0,
+      "predicted": 19.81
+    },
+    {
+      "actual": 21.0,
+      "predicted": 20.97
+    },
+    {
+      "actual": 19.0,
+      "predicted": 19.61
+    },
+    {
+      "actual": 27.0,
+      "predicted": 25.74
+    },
+    {
+      "actual": 29.0,
+      "predicted": 30.68
+    },
+    {
+      "actual": 24.0,
+      "predicted": 21.48
+    },
+    {
+      "actual": 19.0,
+      "predicted": 19.16
+    },
+    {
+      "actual": 26.0,
+      "predicted": 26.41
+    },
+    {
+      "actual": 23.0,
+      "predicted": 22.76
+    },
+    {
+      "actual": 19.0,
+      "predicted": 20.17
+    },
+    {
+      "actual": 27.0,
+      "predicted": 29.98
+    },
+    {
+      "actual": 26.0,
+      "predicted": 26.62
+    },
+    {
+      "actual": 14.0,
+      "predicted": 13.97
+    },
+    {
+      "actual": 31.0,
+      "predicted": 26.65
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.36
+    },
+    {
+      "actual": 27.0,
+      "predicted": 25.79
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.25
+    },
+    {
+      "actual": 15.0,
+      "predicted": 12.67
+    },
+    {
+      "actual": 17.0,
+      "predicted": 16.24
+    },
+    {
+      "actual": 26.0,
+      "predicted": 30.02
+    },
+    {
+      "actual": 21.0,
+      "predicted": 21.56
+    },
+    {
+      "actual": 21.0,
+      "predicted": 20.85
+    },
+    {
+      "actual": 25.0,
+      "predicted": 24.14
+    },
+    {
+      "actual": 29.0,
+      "predicted": 23.29
+    },
+    {
+      "actual": 14.0,
+      "predicted": 14.08
+    },
+    {
+      "actual": 26.0,
+      "predicted": 24.24
+    },
+    {
+      "actual": 27.0,
+      "predicted": 27.62
+    },
+    {
+      "actual": 26.0,
+      "predicted": 27.25
+    },
+    {
+      "actual": 17.0,
+      "predicted": 17.1
+    },
+    {
+      "actual": 16.0,
+      "predicted": 17.17
+    },
+    {
+      "actual": 30.0,
+      "predicted": 29.96
+    },
+    {
+      "actual": 15.0,
+      "predicted": 14.56
+    },
+    {
+      "actual": 19.0,
+      "predicted": 19.26
+    },
+    {
+      "actual": 26.0,
+      "predicted": 26.47
+    },
+    {
+      "actual": 17.0,
+      "predicted": 17.07
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.51
+    },
+    {
+      "actual": 17.0,
+      "predicted": 16.27
+    },
+    {
+      "actual": 16.0,
+      "predicted": 17.18
+    },
+    {
+      "actual": 19.0,
+      "predicted": 19.89
+    },
+    {
+      "actual": 21.0,
+      "predicted": 22.06
+    },
+    {
+      "actual": 26.0,
+      "predicted": 24.13
+    },
+    {
+      "actual": 19.0,
+      "predicted": 18.2
+    },
+    {
+      "actual": 19.0,
+      "predicted": 18.65
+    },
+    {
+      "actual": 28.0,
+      "predicted": 25.99
+    },
+    {
+      "actual": 28.0,
+      "predicted": 24.45
+    },
+    {
+      "actual": 13.0,
+      "predicted": 13.8
+    },
+    {
+      "actual": 35.0,
+      "predicted": 34.85
+    },
+    {
+      "actual": 22.0,
+      "predicted": 22.33
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.32
+    },
+    {
+      "actual": 28.0,
+      "predicted": 29.66
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.8
+    },
+    {
+      "actual": 19.0,
+      "predicted": 16.6
+    },
+    {
+      "actual": 27.0,
+      "predicted": 25.55
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.02
+    },
+    {
+      "actual": 21.0,
+      "predicted": 21.37
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.56
+    },
+    {
+      "actual": 19.0,
+      "predicted": 17.94
+    },
+    {
+      "actual": 19.0,
+      "predicted": 19.97
+    },
+    {
+      "actual": 12.0,
+      "predicted": 13.55
+    },
+    {
+      "actual": 32.0,
+      "predicted": 31.96
+    },
+    {
+      "actual": 17.0,
+      "predicted": 17.44
+    },
+    {
+      "actual": 22.0,
+      "predicted": 22.74
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.12
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.07
+    },
+    {
+      "actual": 16.0,
+      "predicted": 15.84
+    },
+    {
+      "actual": 30.0,
+      "predicted": 29.55
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.09
+    },
+    {
+      "actual": 16.0,
+      "predicted": 15.95
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.7
+    },
+    {
+      "actual": 18.0,
+      "predicted": 16.47
+    },
+    {
+      "actual": 24.0,
+      "predicted": 25.7
+    },
+    {
+      "actual": 25.0,
+      "predicted": 24.06
+    },
+    {
+      "actual": 11.0,
+      "predicted": 11.09
+    },
+    {
+      "actual": 19.0,
+      "predicted": 18.38
+    },
+    {
+      "actual": 29.0,
+      "predicted": 28.09
+    },
+    {
+      "actual": 22.0,
+      "predicted": 25.57
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.59
+    },
+    {
+      "actual": 16.0,
+      "predicted": 16.65
+    },
+    {
+      "actual": 19.0,
+      "predicted": 19.59
+    },
+    {
+      "actual": 22.0,
+      "predicted": 21.94
+    },
+    {
+      "actual": 18.0,
+      "predicted": 21.04
+    },
+    {
+      "actual": 30.0,
+      "predicted": 31.26
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.89
+    },
+    {
+      "actual": 18.0,
+      "predicted": 19.07
+    },
+    {
+      "actual": 21.0,
+      "predicted": 21.0
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.21
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.47
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.23
+    },
+    {
+      "actual": 17.0,
+      "predicted": 17.31
+    },
+    {
+      "actual": 15.0,
+      "predicted": 15.42
+    },
+    {
+      "actual": 28.0,
+      "predicted": 27.74
+    },
+    {
+      "actual": 22.0,
+      "predicted": 22.16
+    },
+    {
+      "actual": 26.0,
+      "predicted": 24.84
+    },
+    {
+      "actual": 19.0,
+      "predicted": 18.2
+    },
+    {
+      "actual": 18.0,
+      "predicted": 16.95
+    },
+    {
+      "actual": 29.0,
+      "predicted": 22.45
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.61
+    },
+    {
+      "actual": 15.0,
+      "predicted": 14.59
+    },
+    {
+      "actual": 23.0,
+      "predicted": 22.08
+    },
+    {
+      "actual": 21.0,
+      "predicted": 20.86
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.53
+    },
+    {
+      "actual": 14.0,
+      "predicted": 14.32
+    },
+    {
+      "actual": 12.0,
+      "predicted": 13.07
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.01
+    },
+    {
+      "actual": 21.0,
+      "predicted": 21.27
+    },
+    {
+      "actual": 20.0,
+      "predicted": 17.84
+    },
+    {
+      "actual": 28.0,
+      "predicted": 23.45
+    },
+    {
+      "actual": 19.0,
+      "predicted": 19.06
+    },
+    {
+      "actual": 28.0,
+      "predicted": 26.41
+    },
+    {
+      "actual": 32.0,
+      "predicted": 31.38
+    },
+    {
+      "actual": 21.0,
+      "predicted": 19.86
+    },
+    {
+      "actual": 19.0,
+      "predicted": 19.38
+    },
+    {
+      "actual": 14.0,
+      "predicted": 13.57
+    },
+    {
+      "actual": 17.0,
+      "predicted": 18.2
+    },
+    {
+      "actual": 17.0,
+      "predicted": 16.06
+    },
+    {
+      "actual": 24.0,
+      "predicted": 24.34
+    },
+    {
+      "actual": 51.0,
+      "predicted": 45.67
+    },
+    {
+      "actual": 20.0,
+      "predicted": 21.46
+    },
+    {
+      "actual": 20.0,
+      "predicted": 18.79
+    },
+    {
+      "actual": 19.0,
+      "predicted": 19.9
+    },
+    {
+      "actual": 14.0,
+      "predicted": 13.2
+    },
+    {
+      "actual": 19.0,
+      "predicted": 22.15
+    },
+    {
+      "actual": 19.0,
+      "predicted": 19.38
+    },
+    {
+      "actual": 28.0,
+      "predicted": 27.39
+    },
+    {
+      "actual": 26.0,
+      "predicted": 25.2
+    },
+    {
+      "actual": 23.0,
+      "predicted": 23.91
+    },
+    {
+      "actual": 31.0,
+      "predicted": 32.16
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.43
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.07
+    },
+    {
+      "actual": 21.0,
+      "predicted": 18.48
+    },
+    {
+      "actual": 16.0,
+      "predicted": 16.63
+    },
+    {
+      "actual": 17.0,
+      "predicted": 17.37
+    },
+    {
+      "actual": 13.0,
+      "predicted": 13.61
+    },
+    {
+      "actual": 14.0,
+      "predicted": 14.33
+    },
+    {
+      "actual": 23.0,
+      "predicted": 22.15
+    },
+    {
+      "actual": 18.0,
+      "predicted": 16.47
+    },
+    {
+      "actual": 29.0,
+      "predicted": 29.74
+    },
+    {
+      "actual": 16.0,
+      "predicted": 16.0
+    },
+    {
+      "actual": 26.0,
+      "predicted": 23.75
+    },
+    {
+      "actual": 26.0,
+      "predicted": 24.27
+    },
+    {
+      "actual": 22.0,
+      "predicted": 21.47
+    },
+    {
+      "actual": 22.0,
+      "predicted": 23.53
+    },
+    {
+      "actual": 23.0,
+      "predicted": 22.95
+    },
+    {
+      "actual": 16.0,
+      "predicted": 15.99
+    },
+    {
+      "actual": 14.0,
+      "predicted": 14.89
+    },
+    {
+      "actual": 16.0,
+      "predicted": 16.04
+    },
+    {
+      "actual": 14.0,
+      "predicted": 14.22
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.21
+    },
+    {
+      "actual": 18.0,
+      "predicted": 15.87
+    },
+    {
+      "actual": 26.0,
+      "predicted": 25.46
+    },
+    {
+      "actual": 30.0,
+      "predicted": 30.18
+    },
+    {
+      "actual": 21.0,
+      "predicted": 21.46
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.28
+    },
+    {
+      "actual": 24.0,
+      "predicted": 24.11
+    },
+    {
+      "actual": 20.0,
+      "predicted": 18.88
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.19
+    },
+    {
+      "actual": 21.0,
+      "predicted": 21.04
+    },
+    {
+      "actual": 21.0,
+      "predicted": 20.25
+    },
+    {
+      "actual": 26.0,
+      "predicted": 27.33
+    },
+    {
+      "actual": 17.0,
+      "predicted": 18.07
+    },
+    {
+      "actual": 29.0,
+      "predicted": 25.03
+    },
+    {
+      "actual": 19.0,
+      "predicted": 18.47
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.06
+    },
+    {
+      "actual": 33.0,
+      "predicted": 43.64
+    },
+    {
+      "actual": 17.0,
+      "predicted": 16.59
+    },
+    {
+      "actual": 21.0,
+      "predicted": 21.45
+    },
+    {
+      "actual": 17.0,
+      "predicted": 16.85
+    },
+    {
+      "actual": 13.0,
+      "predicted": 13.19
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.89
+    },
+    {
+      "actual": 25.0,
+      "predicted": 24.84
+    },
+    {
+      "actual": 22.0,
+      "predicted": 21.6
+    },
+    {
+      "actual": 27.0,
+      "predicted": 26.6
+    },
+    {
+      "actual": 15.0,
+      "predicted": 14.46
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.94
+    },
+    {
+      "actual": 16.0,
+      "predicted": 15.09
+    },
+    {
+      "actual": 14.0,
+      "predicted": 14.5
+    },
+    {
+      "actual": 15.0,
+      "predicted": 14.9
+    },
+    {
+      "actual": 21.0,
+      "predicted": 21.13
+    },
+    {
+      "actual": 21.0,
+      "predicted": 21.09
+    },
+    {
+      "actual": 16.0,
+      "predicted": 15.06
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.06
+    },
+    {
+      "actual": 22.0,
+      "predicted": 22.86
+    },
+    {
+      "actual": 23.0,
+      "predicted": 23.42
+    },
+    {
+      "actual": 19.0,
+      "predicted": 20.06
+    },
+    {
+      "actual": 15.0,
+      "predicted": 16.1
+    },
+    {
+      "actual": 17.0,
+      "predicted": 17.47
+    },
+    {
+      "actual": 17.0,
+      "predicted": 17.88
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.4
+    },
+    {
+      "actual": 15.0,
+      "predicted": 14.13
+    },
+    {
+      "actual": 30.0,
+      "predicted": 28.7
+    },
+    {
+      "actual": 30.0,
+      "predicted": 29.2
+    },
+    {
+      "actual": 17.0,
+      "predicted": 17.51
+    },
+    {
+      "actual": 21.0,
+      "predicted": 22.01
+    },
+    {
+      "actual": 12.0,
+      "predicted": 10.55
+    },
+    {
+      "actual": 30.0,
+      "predicted": 29.42
+    },
+    {
+      "actual": 13.0,
+      "predicted": 12.59
+    },
+    {
+      "actual": 24.0,
+      "predicted": 25.7
+    },
+    {
+      "actual": 16.0,
+      "predicted": 15.24
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.78
+    },
+    {
+      "actual": 15.0,
+      "predicted": 15.74
+    },
+    {
+      "actual": 16.0,
+      "predicted": 14.56
+    },
+    {
+      "actual": 24.0,
+      "predicted": 24.38
+    },
+    {
+      "actual": 24.0,
+      "predicted": 24.41
+    },
+    {
+      "actual": 26.0,
+      "predicted": 24.7
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.57
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.96
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.22
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.75
+    },
+    {
+      "actual": 24.0,
+      "predicted": 23.2
+    },
+    {
+      "actual": 13.0,
+      "predicted": 13.41
+    },
+    {
+      "actual": 16.0,
+      "predicted": 16.28
+    },
+    {
+      "actual": 14.0,
+      "predicted": 15.56
+    },
+    {
+      "actual": 21.0,
+      "predicted": 22.44
+    },
+    {
+      "actual": 24.0,
+      "predicted": 23.55
+    },
+    {
+      "actual": 30.0,
+      "predicted": 27.89
+    },
+    {
+      "actual": 33.0,
+      "predicted": 30.87
+    },
+    {
+      "actual": 21.0,
+      "predicted": 20.91
+    },
+    {
+      "actual": 21.0,
+      "predicted": 21.73
+    },
+    {
+      "actual": 19.0,
+      "predicted": 18.81
+    },
+    {
+      "actual": 25.0,
+      "predicted": 28.35
+    },
+    {
+      "actual": 29.0,
+      "predicted": 31.34
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.01
+    },
+    {
+      "actual": 29.0,
+      "predicted": 29.21
+    },
+    {
+      "actual": 17.0,
+      "predicted": 15.55
+    },
+    {
+      "actual": 21.0,
+      "predicted": 22.16
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.24
+    },
+    {
+      "actual": 27.0,
+      "predicted": 26.69
+    },
+    {
+      "actual": 17.0,
+      "predicted": 16.97
+    },
+    {
+      "actual": 17.0,
+      "predicted": 18.41
+    },
+    {
+      "actual": 21.0,
+      "predicted": 20.7
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.45
+    },
+    {
+      "actual": 20.0,
+      "predicted": 20.19
+    },
+    {
+      "actual": 17.0,
+      "predicted": 16.7
+    },
+    {
+      "actual": 21.0,
+      "predicted": 19.42
+    },
+    {
+      "actual": 18.0,
+      "predicted": 18.1
+    },
+    {
+      "actual": 24.0,
+      "predicted": 25.59
+    },
+    {
+      "actual": 13.0,
+      "predicted": 12.97
+    },
+    {
+      "actual": 18.0,
+      "predicted": 17.29
+    }
+  ],
+  "residual_distribution": [
+    {
+      "bucket": "<= -5",
+      "count": 64
+    },
+    {
+      "bucket": "-5 to -3",
+      "count": 129
+    },
+    {
+      "bucket": "-3 to -2",
+      "count": 280
+    },
+    {
+      "bucket": "-2 to -1",
+      "count": 964
+    },
+    {
+      "bucket": "-1 to 0",
+      "count": 3434
+    },
+    {
+      "bucket": "0 to 1",
+      "count": 3599
+    },
+    {
+      "bucket": "1 to 2",
+      "count": 892
+    },
+    {
+      "bucket": "2 to 3",
+      "count": 235
+    },
+    {
+      "bucket": "3 to 5",
+      "count": 140
+    },
+    {
+      "bucket": "> 5",
+      "count": 53
+    }
+  ],
+  "valid_options": {
+    "model_year": {
+      "min": 1984,
+      "max": 2027,
+      "median": 2006
+    },
+    "engine_cylinders": {
+      "values": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        10,
+        12,
+        16
+      ],
+      "median": 6
+    },
+    "engine_displacement_liters": {
+      "min": 0.6,
+      "max": 8.4,
+      "median": 3.0
+    },
+    "drivetrain": [
+      "2-Wheel Drive",
+      "4-Wheel Drive",
+      "4-Wheel or All-Wheel Drive",
+      "All-Wheel Drive",
+      "Front-Wheel Drive",
+      "Part-time 4-Wheel Drive",
+      "Rear-Wheel Drive",
+      "Unknown"
+    ],
+    "transmission_type": [
+      "Automatic (A1)",
+      "Automatic (AM-S10)",
+      "Automatic (AM-S6)",
+      "Automatic (AM-S7)",
+      "Automatic (AM-S8)",
+      "Automatic (AM-S9)",
+      "Automatic (AM5)",
+      "Automatic (AM6)",
+      "Automatic (AM7)",
+      "Automatic (AM8)",
+      "Automatic (AV-S1)",
+      "Automatic (AV-S10)",
+      "Automatic (AV-S6)",
+      "Automatic (AV-S7)",
+      "Automatic (AV-S8)",
+      "Automatic (L3)",
+      "Automatic (L4)",
+      "Automatic (S10)",
+      "Automatic (S4)",
+      "Automatic (S5)",
+      "Automatic (S6)",
+      "Automatic (S7)",
+      "Automatic (S8)",
+      "Automatic (S9)",
+      "Automatic (variable gear ratios)",
+      "Automatic 10-spd",
+      "Automatic 3-spd",
+      "Automatic 4-spd",
+      "Automatic 5-spd",
+      "Automatic 6-spd",
+      "Automatic 7-spd",
+      "Automatic 8-spd",
+      "Automatic 9-spd",
+      "Manual 3-spd",
+      "Manual 4-spd",
+      "Manual 4-spd Doubled",
+      "Manual 5-spd",
+      "Manual 6-spd",
+      "Manual 7-spd",
+      "Unknown"
+    ],
+    "primary_fuel_type": [
+      "Diesel",
+      "Midgrade Gasoline",
+      "Premium Gasoline",
+      "Regular Gasoline"
+    ],
+    "vehicle_class": [
+      "Compact Cars",
+      "Large Cars",
+      "Midsize Cars",
+      "Midsize Station Wagons",
+      "Midsize-Large Station Wagons",
+      "Minicompact Cars",
+      "Minivan - 2WD",
+      "Minivan - 4WD",
+      "Small Pickup Trucks",
+      "Small Pickup Trucks 2WD",
+      "Small Pickup Trucks 4WD",
+      "Small Sport Utility Vehicle 2WD",
+      "Small Sport Utility Vehicle 4WD",
+      "Small Station Wagons",
+      "Special Purpose Vehicle",
+      "Special Purpose Vehicle 2WD",
+      "Special Purpose Vehicle 4WD",
+      "Special Purpose Vehicles",
+      "Special Purpose Vehicles/2wd",
+      "Special Purpose Vehicles/4wd",
+      "Sport Utility Vehicle - 2WD",
+      "Sport Utility Vehicle - 4WD",
+      "Standard Pickup Trucks",
+      "Standard Pickup Trucks 2WD",
+      "Standard Pickup Trucks 4WD",
+      "Standard Pickup Trucks/2wd",
+      "Standard Sport Utility Vehicle 2WD",
+      "Standard Sport Utility Vehicle 4WD",
+      "Subcompact Cars",
+      "Two Seaters",
+      "Vans",
+      "Vans Passenger",
+      "Vans, Cargo Type",
+      "Vans, Passenger Type"
+    ]
+  },
+  "trends": {
+    "by_year": [
+      {
+        "year": 1984,
+        "count": 1964,
+        "avg_mpg": 19.88,
+        "median_mpg": 19.0
+      },
+      {
+        "year": 1985,
+        "count": 1701,
+        "avg_mpg": 19.81,
+        "median_mpg": 19.0
+      },
+      {
+        "year": 1986,
+        "count": 1210,
+        "avg_mpg": 19.55,
+        "median_mpg": 19.0
+      },
+      {
+        "year": 1987,
+        "count": 1247,
+        "avg_mpg": 19.23,
+        "median_mpg": 19.0
+      },
+      {
+        "year": 1988,
+        "count": 1130,
+        "avg_mpg": 19.33,
+        "median_mpg": 19.0
+      },
+      {
+        "year": 1989,
+        "count": 1153,
+        "avg_mpg": 19.13,
+        "median_mpg": 19.0
+      },
+      {
+        "year": 1990,
+        "count": 1078,
+        "avg_mpg": 19.0,
+        "median_mpg": 18.0
+      },
+      {
+        "year": 1991,
+        "count": 1132,
+        "avg_mpg": 18.83,
+        "median_mpg": 18.0
+      },
+      {
+        "year": 1992,
+        "count": 1121,
+        "avg_mpg": 18.86,
+        "median_mpg": 18.0
+      },
+      {
+        "year": 1993,
+        "count": 1092,
+        "avg_mpg": 19.11,
+        "median_mpg": 18.0
+      },
+      {
+        "year": 1994,
+        "count": 981,
+        "avg_mpg": 19.01,
+        "median_mpg": 18.0
+      },
+      {
+        "year": 1995,
+        "count": 966,
+        "avg_mpg": 18.8,
+        "median_mpg": 18.0
+      },
+      {
+        "year": 1996,
+        "count": 772,
+        "avg_mpg": 19.59,
+        "median_mpg": 19.0
+      },
+      {
+        "year": 1997,
+        "count": 761,
+        "avg_mpg": 19.43,
+        "median_mpg": 19.0
+      },
+      {
+        "year": 1998,
+        "count": 806,
+        "avg_mpg": 19.44,
+        "median_mpg": 19.0
+      },
+      {
+        "year": 1999,
+        "count": 840,
+        "avg_mpg": 19.38,
+        "median_mpg": 19.0
+      },
+      {
+        "year": 2000,
+        "count": 831,
+        "avg_mpg": 19.3,
+        "median_mpg": 19.0
+      },
+      {
+        "year": 2001,
+        "count": 899,
+        "avg_mpg": 19.27,
+        "median_mpg": 19.0
+      },
+      {
+        "year": 2002,
+        "count": 968,
+        "avg_mpg": 19.1,
+        "median_mpg": 19.0
+      },
+      {
+        "year": 2003,
+        "count": 1039,
+        "avg_mpg": 18.95,
+        "median_mpg": 19.0
+      },
+      {
+        "year": 2004,
+        "count": 1114,
+        "avg_mpg": 19.1,
+        "median_mpg": 19.0
+      },
+      {
+        "year": 2005,
+        "count": 1161,
+        "avg_mpg": 19.22,
+        "median_mpg": 19.0
+      },
+      {
+        "year": 2006,
+        "count": 1103,
+        "avg_mpg": 18.95,
+        "median_mpg": 19.0
+      },
+      {
+        "year": 2007,
+        "count": 1125,
+        "avg_mpg": 18.97,
+        "median_mpg": 19.0
+      },
+      {
+        "year": 2008,
+        "count": 1185,
+        "avg_mpg": 19.2,
+        "median_mpg": 19.0
+      },
+      {
+        "year": 2009,
+        "count": 1180,
+        "avg_mpg": 19.73,
+        "median_mpg": 20.0
+      },
+      {
+        "year": 2010,
+        "count": 1105,
+        "avg_mpg": 20.58,
+        "median_mpg": 20.0
+      },
+      {
+        "year": 2011,
+        "count": 1120,
+        "avg_mpg": 20.75,
+        "median_mpg": 20.0
+      },
+      {
+        "year": 2012,
+        "count": 1136,
+        "avg_mpg": 21.34,
+        "median_mpg": 21.0
+      },
+      {
+        "year": 2013,
+        "count": 1165,
+        "avg_mpg": 22.2,
+        "median_mpg": 21.0
+      },
+      {
+        "year": 2014,
+        "count": 1204,
+        "avg_mpg": 22.55,
+        "median_mpg": 22.0
+      },
+      {
+        "year": 2015,
+        "count": 1261,
+        "avg_mpg": 22.89,
+        "median_mpg": 22.0
+      },
+      {
+        "year": 2016,
+        "count": 1231,
+        "avg_mpg": 23.23,
+        "median_mpg": 23.0
+      },
+      {
+        "year": 2017,
+        "count": 1263,
+        "avg_mpg": 23.38,
+        "median_mpg": 23.0
+      },
+      {
+        "year": 2018,
+        "count": 1324,
+        "avg_mpg": 23.5,
+        "median_mpg": 23.0
+      },
+      {
+        "year": 2019,
+        "count": 1308,
+        "avg_mpg": 23.45,
+        "median_mpg": 23.0
+      },
+      {
+        "year": 2020,
+        "count": 1216,
+        "avg_mpg": 23.38,
+        "median_mpg": 23.0
+      },
+      {
+        "year": 2021,
+        "count": 1230,
+        "avg_mpg": 23.15,
+        "median_mpg": 22.0
+      },
+      {
+        "year": 2022,
+        "count": 1227,
+        "avg_mpg": 23.14,
+        "median_mpg": 22.0
+      },
+      {
+        "year": 2023,
+        "count": 1181,
+        "avg_mpg": 23.1,
+        "median_mpg": 22.0
+      },
+      {
+        "year": 2024,
+        "count": 1007,
+        "avg_mpg": 23.33,
+        "median_mpg": 22.0
+      },
+      {
+        "year": 2025,
+        "count": 943,
+        "avg_mpg": 23.89,
+        "median_mpg": 22.0
+      },
+      {
+        "year": 2026,
+        "count": 858,
+        "avg_mpg": 23.94,
+        "median_mpg": 22.0
+      },
+      {
+        "year": 2027,
+        "count": 608,
+        "avg_mpg": 23.52,
+        "median_mpg": 22.0
+      }
+    ],
+    "by_vehicle_class": [
+      {
+        "vehicle_class": "Small Sport Utility Vehicle 2WD",
+        "count": 1081,
+        "avg_mpg": 25.72,
+        "avg_displacement": 2.38
+      },
+      {
+        "vehicle_class": "Small Station Wagons",
+        "count": 1740,
+        "avg_mpg": 24.69,
+        "avg_displacement": 2.1
+      },
+      {
+        "vehicle_class": "Small Sport Utility Vehicle 4WD",
+        "count": 2136,
+        "avg_mpg": 24.07,
+        "avg_displacement": 2.47
+      },
+      {
+        "vehicle_class": "Compact Cars",
+        "count": 6490,
+        "avg_mpg": 24.0,
+        "avg_displacement": 2.45
+      },
+      {
+        "vehicle_class": "Midsize Cars",
+        "count": 5742,
+        "avg_mpg": 23.06,
+        "avg_displacement": 3.06
+      },
+      {
+        "vehicle_class": "Subcompact Cars",
+        "count": 5770,
+        "avg_mpg": 22.74,
+        "avg_displacement": 2.66
+      },
+      {
+        "vehicle_class": "Special Purpose Vehicle",
+        "count": 1,
+        "avg_mpg": 22.0,
+        "avg_displacement": 2.4
+      },
+      {
+        "vehicle_class": "Midsize Station Wagons",
+        "count": 612,
+        "avg_mpg": 21.1,
+        "avg_displacement": 2.83
+      },
+      {
+        "vehicle_class": "Minicompact Cars",
+        "count": 1679,
+        "avg_mpg": 21.01,
+        "avg_displacement": 3.13
+      },
+      {
+        "vehicle_class": "Small Pickup Trucks 2WD",
+        "count": 521,
+        "avg_mpg": 20.54,
+        "avg_displacement": 2.96
+      },
+      {
+        "vehicle_class": "Large Cars",
+        "count": 2623,
+        "avg_mpg": 20.4,
+        "avg_displacement": 3.91
+      },
+      {
+        "vehicle_class": "Small Pickup Trucks",
+        "count": 538,
+        "avg_mpg": 20.28,
+        "avg_displacement": 2.67
+      },
+      {
+        "vehicle_class": "Minivan - 2WD",
+        "count": 409,
+        "avg_mpg": 20.05,
+        "avg_displacement": 3.41
+      },
+      {
+        "vehicle_class": "Midsize-Large Station Wagons",
+        "count": 656,
+        "avg_mpg": 19.85,
+        "avg_displacement": 2.9
+      },
+      {
+        "vehicle_class": "Standard Sport Utility Vehicle 2WD",
+        "count": 603,
+        "avg_mpg": 19.77,
+        "avg_displacement": 4.15
+      },
+      {
+        "vehicle_class": "Minivan - 4WD",
+        "count": 64,
+        "avg_mpg": 19.67,
+        "avg_displacement": 3.47
+      },
+      {
+        "vehicle_class": "Special Purpose Vehicles/2wd",
+        "count": 2,
+        "avg_mpg": 19.5,
+        "avg_displacement": 2.7
+      },
+      {
+        "vehicle_class": "Two Seaters",
+        "count": 2527,
+        "avg_mpg": 19.39,
+        "avg_displacement": 3.65
+      },
+      {
+        "vehicle_class": "Small Pickup Trucks 4WD",
+        "count": 347,
+        "avg_mpg": 19.09,
+        "avg_displacement": 3.19
+      },
+      {
+        "vehicle_class": "Standard Sport Utility Vehicle 4WD",
+        "count": 1792,
+        "avg_mpg": 18.88,
+        "avg_displacement": 3.88
+      },
+      {
+        "vehicle_class": "Sport Utility Vehicle - 2WD",
+        "count": 1619,
+        "avg_mpg": 18.81,
+        "avg_displacement": 3.58
+      },
+      {
+        "vehicle_class": "Special Purpose Vehicle 2WD",
+        "count": 741,
+        "avg_mpg": 18.4,
+        "avg_displacement": 3.19
+      },
+      {
+        "vehicle_class": "Standard Pickup Trucks 2WD",
+        "count": 1494,
+        "avg_mpg": 17.33,
+        "avg_displacement": 4.33
+      },
+      {
+        "vehicle_class": "Sport Utility Vehicle - 4WD",
+        "count": 2078,
+        "avg_mpg": 17.28,
+        "avg_displacement": 3.77
+      },
+      {
+        "vehicle_class": "Special Purpose Vehicles/4wd",
+        "count": 2,
+        "avg_mpg": 17.0,
+        "avg_displacement": 3.0
+      },
+      {
+        "vehicle_class": "Special Purpose Vehicles",
+        "count": 1455,
+        "avg_mpg": 16.76,
+        "avg_displacement": 3.46
+      },
+      {
+        "vehicle_class": "Special Purpose Vehicle 4WD",
+        "count": 348,
+        "avg_mpg": 16.62,
+        "avg_displacement": 3.75
+      },
+      {
+        "vehicle_class": "Standard Pickup Trucks 4WD",
+        "count": 1627,
+        "avg_mpg": 16.51,
+        "avg_displacement": 4.42
+      },
+      {
+        "vehicle_class": "Standard Pickup Trucks",
+        "count": 2354,
+        "avg_mpg": 15.24,
+        "avg_displacement": 4.62
+      },
+      {
+        "vehicle_class": "Vans",
+        "count": 1141,
+        "avg_mpg": 15.09,
+        "avg_displacement": 4.5
+      },
+      {
+        "vehicle_class": "Vans Passenger",
+        "count": 2,
+        "avg_mpg": 14.5,
+        "avg_displacement": 5.0
+      },
+      {
+        "vehicle_class": "Vans, Cargo Type",
+        "count": 429,
+        "avg_mpg": 14.48,
+        "avg_displacement": 4.98
+      },
+      {
+        "vehicle_class": "Vans, Passenger Type",
+        "count": 319,
+        "avg_mpg": 14.0,
+        "avg_displacement": 4.95
+      },
+      {
+        "vehicle_class": "Standard Pickup Trucks/2wd",
+        "count": 4,
+        "avg_mpg": 13.0,
+        "avg_displacement": 5.7
+      }
+    ],
+    "by_fuel_type": [
+      {
+        "fuel_type": "Diesel",
+        "count": 1326,
+        "avg_mpg": 23.96,
+        "median_mpg": 23.0
+      },
+      {
+        "fuel_type": "Regular Gasoline",
+        "count": 31504,
+        "avg_mpg": 20.95,
+        "median_mpg": 20.0
+      },
+      {
+        "fuel_type": "Premium Gasoline",
+        "count": 15942,
+        "avg_mpg": 20.12,
+        "median_mpg": 20.0
+      },
+      {
+        "fuel_type": "Midgrade Gasoline",
+        "count": 174,
+        "avg_mpg": 17.7,
+        "median_mpg": 17.0
+      }
+    ],
+    "by_drivetrain": [
+      {
+        "drivetrain": "Front-Wheel Drive",
+        "count": 15701,
+        "avg_mpg": 24.83
+      },
+      {
+        "drivetrain": "All-Wheel Drive",
+        "count": 6011,
+        "avg_mpg": 22.27
+      },
+      {
+        "drivetrain": "Unknown",
+        "count": 1178,
+        "avg_mpg": 21.87
+      },
+      {
+        "drivetrain": "4-Wheel Drive",
+        "count": 2682,
+        "avg_mpg": 19.47
+      },
+      {
+        "drivetrain": "Part-time 4-Wheel Drive",
+        "count": 670,
+        "avg_mpg": 19.35
+      },
+      {
+        "drivetrain": "Rear-Wheel Drive",
+        "count": 15568,
+        "avg_mpg": 18.07
+      },
+      {
+        "drivetrain": "2-Wheel Drive",
+        "count": 493,
+        "avg_mpg": 17.06
+      },
+      {
+        "drivetrain": "4-Wheel or All-Wheel Drive",
+        "count": 6643,
+        "avg_mpg": 16.75
+      }
+    ],
+    "by_cylinders": [
+      {
+        "cylinders": 2,
+        "count": 63,
+        "avg_mpg": 20.79
+      },
+      {
+        "cylinders": 3,
+        "count": 459,
+        "avg_mpg": 32.93
+      },
+      {
+        "cylinders": 4,
+        "count": 19555,
+        "avg_mpg": 24.98
+      },
+      {
+        "cylinders": 5,
+        "count": 781,
+        "avg_mpg": 20.3
+      },
+      {
+        "cylinders": 6,
+        "count": 16799,
+        "avg_mpg": 19.12
+      },
+      {
+        "cylinders": 8,
+        "count": 10292,
+        "avg_mpg": 15.58
+      },
+      {
+        "cylinders": 10,
+        "count": 199,
+        "avg_mpg": 14.35
+      },
+      {
+        "cylinders": 12,
+        "count": 776,
+        "avg_mpg": 13.28
+      },
+      {
+        "cylinders": 16,
+        "count": 22,
+        "avg_mpg": 10.0
+      }
+    ]
+  },
+  "sample_vehicles": [
+    {
+      "label": "2027 Toyota Camry HEV AWD LE",
+      "specs": {
+        "model_year": 2027,
+        "engine_cylinders": 4,
+        "engine_displacement_liters": 2.5,
+        "drivetrain": "All-Wheel Drive",
+        "transmission_type": "Automatic (AV-S6)",
+        "primary_fuel_type": "Regular Gasoline",
+        "vehicle_class": "Midsize Cars"
+      },
+      "actual_combined_mpg": 50
+    },
+    {
+      "label": "2027 Toyota Prius",
+      "specs": {
+        "model_year": 2027,
+        "engine_cylinders": 4,
+        "engine_displacement_liters": 2.0,
+        "drivetrain": "Front-Wheel Drive",
+        "transmission_type": "Automatic (variable gear ratios)",
+        "primary_fuel_type": "Regular Gasoline",
+        "vehicle_class": "Midsize Cars"
+      },
+      "actual_combined_mpg": 55
+    },
+    {
+      "label": "2027 Honda Civic 5Dr",
+      "specs": {
+        "model_year": 2027,
+        "engine_cylinders": 4,
+        "engine_displacement_liters": 2.0,
+        "drivetrain": "Front-Wheel Drive",
+        "transmission_type": "Automatic (AV-S7)",
+        "primary_fuel_type": "Regular Gasoline",
+        "vehicle_class": "Large Cars"
+      },
+      "actual_combined_mpg": 34
+    },
+    {
+      "label": "2027 Honda CR-V AWD TrailSport",
+      "specs": {
+        "model_year": 2027,
+        "engine_cylinders": 4,
+        "engine_displacement_liters": 2.0,
+        "drivetrain": "All-Wheel Drive",
+        "transmission_type": "Automatic (variable gear ratios)",
+        "primary_fuel_type": "Regular Gasoline",
+        "vehicle_class": "Small Sport Utility Vehicle 4WD"
+      },
+      "actual_combined_mpg": 35
+    },
+    {
+      "label": "2027 Ford F150 RAPTOR R 4WD",
+      "specs": {
+        "model_year": 2027,
+        "engine_cylinders": 8,
+        "engine_displacement_liters": 5.2,
+        "drivetrain": "Part-time 4-Wheel Drive",
+        "transmission_type": "Automatic (S10)",
+        "primary_fuel_type": "Premium Gasoline",
+        "vehicle_class": "Standard Pickup Trucks 4WD"
+      },
+      "actual_combined_mpg": 12
+    },
+    {
+      "label": "2023 Ford Transit Connect Wagon LWB FWD",
+      "specs": {
+        "model_year": 2023,
+        "engine_cylinders": 4,
+        "engine_displacement_liters": 2.0,
+        "drivetrain": "Front-Wheel Drive",
+        "transmission_type": "Automatic (S8)",
+        "primary_fuel_type": "Regular Gasoline",
+        "vehicle_class": "Special Purpose Vehicle 2WD"
+      },
+      "actual_combined_mpg": 26
+    },
+    {
+      "label": "2027 Chevrolet Silverado 4WD ZR2",
+      "specs": {
+        "model_year": 2027,
+        "engine_cylinders": 8,
+        "engine_displacement_liters": 6.6,
+        "drivetrain": "4-Wheel Drive",
+        "transmission_type": "Automatic 10-spd",
+        "primary_fuel_type": "Premium Gasoline",
+        "vehicle_class": "Standard Pickup Trucks 4WD"
+      },
+      "actual_combined_mpg": 14
+    },
+    {
+      "label": "2026 BMW 330i xDrive Sedan",
+      "specs": {
+        "model_year": 2026,
+        "engine_cylinders": 4,
+        "engine_displacement_liters": 2.0,
+        "drivetrain": "All-Wheel Drive",
+        "transmission_type": "Automatic (S8)",
+        "primary_fuel_type": "Premium Gasoline",
+        "vehicle_class": "Compact Cars"
+      },
+      "actual_combined_mpg": 29
+    },
+    {
+      "label": "2027 Subaru Outback AWD",
+      "specs": {
+        "model_year": 2027,
+        "engine_cylinders": 4,
+        "engine_displacement_liters": 2.5,
+        "drivetrain": "All-Wheel Drive",
+        "transmission_type": "Automatic (AV-S8)",
+        "primary_fuel_type": "Regular Gasoline",
+        "vehicle_class": "Small Sport Utility Vehicle 4WD"
+      },
+      "actual_combined_mpg": 27
+    },
+    {
+      "label": "2022 Hyundai Ioniq",
+      "specs": {
+        "model_year": 2022,
+        "engine_cylinders": 4,
+        "engine_displacement_liters": 1.6,
+        "drivetrain": "Front-Wheel Drive",
+        "transmission_type": "Automatic (AM-S6)",
+        "primary_fuel_type": "Regular Gasoline",
+        "vehicle_class": "Large Cars"
+      },
+      "actual_combined_mpg": 55
+    },
+    {
+      "label": "2027 Ram 1500 RHO 4WD",
+      "specs": {
+        "model_year": 2027,
+        "engine_cylinders": 6,
+        "engine_displacement_liters": 3.0,
+        "drivetrain": "4-Wheel Drive",
+        "transmission_type": "Automatic 8-spd",
+        "primary_fuel_type": "Premium Gasoline",
+        "vehicle_class": "Standard Pickup Trucks 4WD"
+      },
+      "actual_combined_mpg": 15
+    },
+    {
+      "label": "2027 Volkswagen Jetta Sport/SE/SEL",
+      "specs": {
+        "model_year": 2027,
+        "engine_cylinders": 4,
+        "engine_displacement_liters": 1.5,
+        "drivetrain": "Front-Wheel Drive",
+        "transmission_type": "Automatic (S8)",
+        "primary_fuel_type": "Regular Gasoline",
+        "vehicle_class": "Compact Cars"
+      },
+      "actual_combined_mpg": 33
+    }
+  ]
+}

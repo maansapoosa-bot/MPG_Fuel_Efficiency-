@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Large ML artifacts — stored via Git LFS
+artifacts/vehicles.csv
+artifacts/best_random_forest.pkl
+artifacts/preprocessor.pkl
+
+# Env files
+.env
+.env.*
+*.env
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/

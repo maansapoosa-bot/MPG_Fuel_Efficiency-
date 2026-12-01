@@ -1,0 +1,4 @@
+# Git LFS — track large binary files
+artifacts/best_random_forest.pkl filter=lfs diff=lfs merge=lfs -text
+artifacts/preprocessor.pkl filter=lfs diff=lfs merge=lfs -text
+artifacts/vehicles.csv filter=lfs diff=lfs merge=lfs -text
