@@ -14,7 +14,7 @@ const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8000';
 const api = axios.create({
   baseURL: BASE_URL,
   headers: { 'Content-Type': 'application/json' },
-  timeout: 60_000,  // 60s — Render free tier cold start can take 30-50s
+  timeout: 90_000,  // 90s — covers worst-case Render free tier cold start
 });
 
 function extractMessage(err: unknown): string {

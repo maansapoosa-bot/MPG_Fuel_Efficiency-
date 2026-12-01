@@ -105,7 +105,7 @@ function Navbar({ current, onNavigate, metrics }: NavbarProps) {
 }
 
 export default function App() {
-  const { metadata, loading, error, attempt, elapsed, progress } = useMetadata();
+  const { metadata, loading, error, elapsed, progress } = useMetadata();
   const [page, setPage] = useState<Page>('home');
 
   if (loading) return (
@@ -147,9 +147,9 @@ export default function App() {
             <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginBottom: '0.5rem' }}>
               The server is starting up. This takes <strong style={{ color: 'var(--text)' }}>20–40 seconds</strong> on the first visit.
             </p>
-            {attempt > 1 && (
-              <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                Retry {attempt - 1} of {4}…
+            {elapsed >= 4 && (
+              <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '0.4rem' }}>
+                Waiting for server response…
               </p>
             )}
           </>
