@@ -8,34 +8,38 @@ export function useMetadata() {
   const [error,    setError]    = useState<string | null>(null);
   const [elapsed,  setElapsed]  = useState(0);
 
-  // Single fetch with 90s timeout — enough for any cold start
   useEffect(() => {
     let cancelled = false;
 
-    fetchMetadata()
-      .then(data => { if (!cancelled) { setMetadata(data); setLoading(false); } })
-      .catch(() => {
-        if (cancelled) return;
-        // One retry after 5s
-        setTimeout(() => {
-          fetchMetadata()
-            .then(data => { if (!cancelled) { setMetadata(data); setLoading(false); } })
-            .catch(e => { if (!cancelled) { setError(e?.message ?? 'Server unavailable'); setLoading(false); } });
-        }, 5000);
-      });
+    async function tryLoad() {
+      // Try up to 6 times with 15s between attempts = 90s total
+      for (let i = 0; i < 6; i++) {
+        try {
+          const data = await fetchMetadata();
+          if (!cancelled) { setMetadata(data); setLoading(false); }
+          return;
+        } catch {
+          if (cancelled) return;
+          if (i < 5) await new Promise(r => setTimeout(r, 15000));
+        }
+      }
+      if (!cancelled) {
+        setError('Server unavailable');
+        setLoading(false);
+      }
+    }
 
+    tryLoad();
     return () => { cancelled = true; };
   }, []);
 
-  // Elapsed seconds for progress bar
+  // Elapsed counter
   useEffect(() => {
     if (!loading) return;
     const t = setInterval(() => setElapsed(e => e + 1), 1000);
     return () => clearInterval(t);
   }, [loading]);
 
-  // Smooth progress over 60s
-  const progress = Math.min(96, (elapsed / 60) * 100);
-
+  const progress = Math.min(96, (elapsed / 90) * 100);
   return { metadata, loading, error, elapsed, progress };
 }

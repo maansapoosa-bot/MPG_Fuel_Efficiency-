@@ -13,7 +13,7 @@ const BASE_URL = import.meta.env.VITE_API_URL || 'https://mpg-fuel-efficiency.on
 const api = axios.create({
   baseURL: BASE_URL,
   headers: { 'Content-Type': 'application/json' },
-  timeout: 90_000,
+  timeout: 20_000,
 });
 
 function extractMessage(err: unknown): string {
