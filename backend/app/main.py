@@ -15,7 +15,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.model import state
-from app.routers import compare, fuel_cost, metadata, predict, trip
+from app.routers import compare, fuel_cost, metadata, predict, trip, route_analysis
 from app.schemas import HealthResponse
 
 
@@ -45,6 +45,7 @@ app.include_router(predict.router)
 app.include_router(compare.router)
 app.include_router(fuel_cost.router)
 app.include_router(trip.router)
+app.include_router(route_analysis.router)
 app.include_router(metadata.router)
 
 

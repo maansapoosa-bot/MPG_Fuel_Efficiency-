@@ -5,6 +5,7 @@ import { useMetadata } from './hooks/useMetadata';
 import LandingPage     from './pages/LandingPage';
 import PredictorPage   from './pages/PredictorPage';
 import TripPlannerPage from './pages/TripPlannerPage';
+import RoutePage       from './pages/RoutePage';
 import MyVehiclesPage  from './pages/MyVehiclesPage';
 import CalculatorPage  from './pages/CalculatorPage';
 import ReportsPage     from './pages/ReportsPage';
@@ -13,15 +14,16 @@ import SettingsPage    from './pages/SettingsPage';
 
 export type Page =
   | 'home' | 'predictor' | 'trip' | 'vehicles'
-  | 'calculator' | 'reports' | 'fleet' | 'settings';
+  | 'calculator' | 'reports' | 'fleet' | 'settings' | 'route';
 
 const NAV_ITEMS: { id: Page; label: string; group?: string }[] = [
   { id: 'home',       label: 'Home' },
   { id: 'predictor',  label: 'Predict' },
   { id: 'trip',       label: 'Trip Planner' },
+  { id: 'route',      label: 'Route Analysis' },
   { id: 'vehicles',   label: 'My Vehicles' },
   { id: 'calculator', label: 'Calculator' },
-  { id: 'fleet',      label: 'Fleet', group: 'Business' },
+  { id: 'fleet',      label: 'Fleet' },
   { id: 'reports',    label: 'Reports' },
 ];
 
@@ -183,6 +185,7 @@ export default function App() {
         {page === 'home'       && <LandingPage     metadata={metadata} onNavigate={navigate} />}
         {page === 'predictor'  && <PredictorPage   metadata={metadata} />}
         {page === 'trip'       && <TripPlannerPage  metadata={metadata} />}
+        {page === 'route'      && <RoutePage        metadata={metadata} />}
         {page === 'vehicles'   && <MyVehiclesPage   onNavigate={navigate} />}
         {page === 'calculator' && <CalculatorPage />}
         {page === 'reports'    && <ReportsPage      onNavigate={navigate} />}

@@ -36,4 +36,5 @@ export const predictMpg       = (b: PredictRequest)       => post<PredictRespons
 export const compareVehicles  = (b: CompareRequest)       => post<CompareResponse>('/compare', b);
 export const calcFuelCost     = (b: FuelCostRequest)      => post<FuelCostResponse>('/fuel-cost', b);
 export const estimateTrip     = (b: TripEstimateRequest)  => post<TripEstimateResponse>('/trip-estimate', b);
+export const estimateRoute    = (b: unknown)              => post<unknown>('/route-analysis', b);
 export const checkHealth      = ()                        => get<{ status: string }>('/health');
