@@ -1,5 +1,5 @@
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
-import { TrendingUp, Gauge, Navigation, Calculator, Truck, ChevronRight, ArrowRight, Fuel } from 'lucide-react';
+import { TrendingUp, Gauge, Navigation, Calculator, Truck, ChevronRight, ArrowRight, Fuel, Map } from 'lucide-react';
 import type { FullMetadata } from '../types';
 import type { Page } from '../App';
 import { ChartTooltipStyle } from '../components/UI';
@@ -46,6 +46,15 @@ export default function LandingPage({ metadata, onNavigate }: Props) {
       desc: 'Compare fuel efficiency across your fleet and identify high-consumption vehicles.',
       cta: 'View fleet',
       page: 'fleet' as Page,
+    },
+    {
+      icon: <Map size={20} />,
+      color: '#06b6d4',
+      bg: 'rgba(6,182,212,.12)',
+      title: 'Route Analysis',
+      desc: 'Enter any two cities to get real elevation data, terrain statistics, and accurate fuel estimates.',
+      cta: 'Analyse route',
+      page: 'route' as Page,
     },
   ];
 
