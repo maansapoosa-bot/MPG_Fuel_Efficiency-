@@ -66,7 +66,7 @@ function Navbar({ current, onNavigate, metrics }: NavbarProps) {
         <div className="navbar-actions">
           {metrics && (
             <div className="navbar-status">
-              <div style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--green)', flexShrink: 0 }} />
+              <div style={{ width: 7, height: 7, borderRadius: '50%', background: '#16a34a', flexShrink: 0 }} />
               R² {metrics.r2.toFixed(3)}
             </div>
           )}

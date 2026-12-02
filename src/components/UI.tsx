@@ -3,13 +3,13 @@ import { AlertTriangle, Info, CheckCircle } from 'lucide-react';
 
 export const ChartTooltipStyle = {
   contentStyle: {
-    background: '#1c1c1c',
-    border: '1px solid #2e2e2e',
-    borderRadius: 6, fontSize: 12, color: '#f0f0f0',
+    background: '#ffffff',
+    border: '1px solid #dde3ea',
+    borderRadius: 6, fontSize: 12, color: '#0f172a',
     padding: '6px 10px',
-    boxShadow: '0 4px 16px rgba(0,0,0,.5)',
+    boxShadow: '0 2px 8px rgba(15,23,42,.08)',
   },
-  cursor: { stroke: '#3a3a3a', strokeDasharray: '3 3' },
+  cursor: { stroke: '#dde3ea', strokeDasharray: '3 3' },
 };
 
 export function PageContent({ children, style }: { children: ReactNode; style?: CSSProperties }) {
@@ -23,7 +23,7 @@ export function PageHeader({ title, subtitle, actions }: {
     <div className="page-header" style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem' }}>
       <div>
         <h1>{title}</h1>
-        {subtitle && <p style={{ marginTop: '0.25rem', color: 'var(--text-muted)' }}>{subtitle}</p>}
+        {subtitle && <p style={{ marginTop: '0.25rem' }}>{subtitle}</p>}
       </div>
       {actions && <div style={{ display: 'flex', gap: '0.5rem', flexShrink: 0, marginTop: '0.25rem' }}>{actions}</div>}
     </div>
@@ -43,7 +43,7 @@ export function StatBlock({ label, value, delta, sub, accent }: {
     <div className="stat-block">
       <div className="stat-label">{label}</div>
       <div className="stat-value" style={accent ? { color: 'var(--orange)' } : undefined}>{value}</div>
-      {delta && <div className={'stat-delta ' + (delta.startsWith('+') ? 'up' : 'down')} style={{ fontSize: '0.775rem', fontWeight: 500, color: delta.startsWith('+') ? 'var(--green)' : 'var(--red)' }}>{delta}</div>}
+      {delta && <div style={{ fontSize: '0.775rem', fontWeight: 500, color: delta.startsWith('+') ? 'var(--green)' : 'var(--red)', marginTop: '0.1rem' }}>{delta}</div>}
       {sub && <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '0.1rem' }}>{sub}</div>}
     </div>
   );
@@ -110,7 +110,7 @@ export function ErrorScreen({ title, message, action }: {
 }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', height: '100vh', flexDirection: 'column', gap: '1rem', padding: '2rem', textAlign: 'center', background: 'var(--bg)' }}>
-      <AlertTriangle size={36} style={{ color: 'var(--orange)' }} />
+      <AlertTriangle size={36} style={{ color: 'var(--amber)' }} />
       <h2>{title}</h2>
       <p style={{ maxWidth: 400, color: 'var(--text-muted)' }}>{message}</p>
       {action}
