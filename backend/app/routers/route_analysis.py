@@ -23,8 +23,59 @@ router = APIRouter(prefix="/route-analysis", tags=["Route Analysis"])
 MPG_TO_KML = 2.35215
 OSRM_URL   = "https://router.project-osrm.org/route/v1/driving"
 ELEV_URL   = "https://api.open-elevation.com/api/v1/lookup"
-GEOCODE_URL  = "https://photon.komoot.io/api/"
-MAX_ELEV_POINTS = 60  # sample at most 60 points (API limit)
+MAX_ELEV_POINTS = 60
+
+# ── Hardcoded city coordinates (lon, lat) — instant, no API call ──────────────
+# Covers major Indian cities and common international cities
+CITY_COORDS: dict[str, tuple[float, float]] = {
+    # India
+    "bangalore": (77.5946, 12.9716), "bengaluru": (77.5946, 12.9716),
+    "chennai": (80.2707, 13.0827), "madras": (80.2707, 13.0827),
+    "mumbai": (72.8777, 19.0760), "bombay": (72.8777, 19.0760),
+    "pune": (73.8567, 18.5204),
+    "delhi": (77.2090, 28.6139), "new delhi": (77.2090, 28.6139),
+    "hyderabad": (78.4867, 17.3850),
+    "kolkata": (88.3639, 22.5726), "calcutta": (88.3639, 22.5726),
+    "ahmedabad": (72.5714, 23.0225),
+    "jaipur": (75.7873, 26.9124),
+    "surat": (72.8311, 21.1702),
+    "lucknow": (80.9462, 26.8467),
+    "kanpur": (80.3319, 26.4499),
+    "nagpur": (79.0882, 21.1458),
+    "visakhapatnam": (83.3187, 17.6868), "vizag": (83.3187, 17.6868),
+    "vijayawada": (80.6480, 16.5062),
+    "bhopal": (77.4126, 23.2599),
+    "indore": (75.8577, 22.7196),
+    "patna": (85.1376, 25.5941),
+    "coimbatore": (76.9558, 11.0168),
+    "kochi": (76.2673, 9.9312), "cochin": (76.2673, 9.9312),
+    "thiruvananthapuram": (76.9366, 8.5241), "trivandrum": (76.9366, 8.5241),
+    "mysore": (76.6394, 12.2958), "mysuru": (76.6394, 12.2958),
+    "mangalore": (74.8560, 12.9141), "mangaluru": (74.8560, 12.9141),
+    "hubli": (75.1240, 15.3647),
+    "goa": (74.1240, 15.2993), "panaji": (73.8278, 15.4989),
+    "amritsar": (74.8723, 31.6340),
+    "chandigarh": (76.7794, 30.7333),
+    "bhubaneswar": (85.8245, 20.2961),
+    "guwahati": (91.7362, 26.1445),
+    "dehradun": (78.0322, 30.3165),
+    "shimla": (77.1734, 31.1048),
+    "agra": (78.0081, 27.1767),
+    "varanasi": (82.9739, 25.3176),
+    "jodhpur": (73.0243, 26.2389),
+    "udaipur": (73.6833, 24.5854),
+    # International
+    "new york": (-74.0060, 40.7128),
+    "london": (-0.1278, 51.5074),
+    "paris": (2.3522, 48.8566),
+    "tokyo": (139.6917, 35.6895),
+    "singapore": (103.8198, 1.3521),
+    "dubai": (55.2708, 25.2048),
+    "sydney": (151.2093, -33.8688),
+    "los angeles": (-118.2437, 34.0522),
+    "chicago": (-87.6298, 41.8781),
+    "toronto": (-79.3832, 43.6532),
+}
 
 
 # ── Vehicle spec ──────────────────────────────────────────────────────────────
@@ -101,17 +152,57 @@ def _terrain_factor_from_gradient(avg_grad: float, gain: float, dist_km: float) 
 
 
 async def _geocode(place: str) -> tuple[float, float]:
-    """Return (lon, lat) for a place name via Photon (OpenStreetMap-based, no rate limit)."""
-    async with httpx.AsyncClient(timeout=15) as client:
-        r = await client.get(GEOCODE_URL, params={"q": place, "limit": 1},
-            headers={"User-Agent": "AutoMPG-FuelEfficiency/1.0 (academic project)"})
-        r.raise_for_status()
-        data = r.json()
-    features = data.get("features", [])
-    if not features:
-        raise HTTPException(400, f"Location not found: '{place}'. Try adding country — e.g. 'Bangalore, India'")
-    coords = features[0]["geometry"]["coordinates"]  # [lon, lat]
-    return float(coords[0]), float(coords[1])
+    """
+    Return (lon, lat) for a place name.
+    1. Check hardcoded dictionary first (instant, no network)
+    2. Fall back to Photon API if not found
+    """
+    key = place.strip().lower()
+    # Remove common suffixes for matching
+    for suffix in [", india", ", in", ", us", ", usa", ", uk"]:
+        key = key.replace(suffix, "")
+    key = key.strip()
+
+    if key in CITY_COORDS:
+        return CITY_COORDS[key]
+
+    # Fallback: try Photon API
+    try:
+        async with httpx.AsyncClient(timeout=10) as client:
+            r = await client.get(
+                "https://photon.komoot.io/api/",
+                params={"q": place, "limit": 1},
+                headers={"User-Agent": "AutoMPG-FuelEfficiency/1.0"},
+            )
+            if r.status_code == 200:
+                data = r.json()
+                features = data.get("features", [])
+                if features:
+                    coords = features[0]["geometry"]["coordinates"]
+                    return float(coords[0]), float(coords[1])
+    except Exception:
+        pass
+
+    # Try Nominatim as last resort
+    try:
+        async with httpx.AsyncClient(timeout=10) as client:
+            r = await client.get(
+                "https://nominatim.openstreetmap.org/search",
+                params={"q": place, "format": "json", "limit": 1},
+                headers={"User-Agent": "AutoMPG-FuelEfficiency/1.0 contact@autompg.app"},
+            )
+            if r.status_code == 200:
+                data = r.json()
+                if data:
+                    return float(data[0]["lon"]), float(data[0]["lat"])
+    except Exception:
+        pass
+
+    raise HTTPException(
+        400,
+        f"Location not found: '{place}'. "
+        f"Try a major city name — e.g. 'Bangalore', 'Mumbai', 'Delhi'."
+    )
 
 
 async def _get_route(o_lon: float, o_lat: float, d_lon: float, d_lat: float):
@@ -255,4 +346,3 @@ async def route_analysis(body: RouteAnalysisRequest) -> RouteAnalysisResponse:
             "Results are indicative estimates for planning purposes only."
         ),
     )
-# Photon geocoding fix - Mon Dec  7 10:53:17 IST 2026
