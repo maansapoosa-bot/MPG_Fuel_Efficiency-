@@ -255,3 +255,4 @@ async def route_analysis(body: RouteAnalysisRequest) -> RouteAnalysisResponse:
             "Results are indicative estimates for planning purposes only."
         ),
     )
+# Photon geocoding fix - Mon Dec  7 10:53:17 IST 2026
