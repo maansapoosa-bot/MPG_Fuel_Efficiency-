@@ -23,7 +23,7 @@ router = APIRouter(prefix="/route-analysis", tags=["Route Analysis"])
 MPG_TO_KML = 2.35215
 OSRM_URL   = "https://router.project-osrm.org/route/v1/driving"
 ELEV_URL   = "https://api.open-elevation.com/api/v1/lookup"
-GEOCODE_URL = "https://nominatim.openstreetmap.org/search"
+GEOCODE_URL  = "https://photon.komoot.io/api/"
 MAX_ELEV_POINTS = 60  # sample at most 60 points (API limit)
 
 
@@ -101,16 +101,17 @@ def _terrain_factor_from_gradient(avg_grad: float, gain: float, dist_km: float) 
 
 
 async def _geocode(place: str) -> tuple[float, float]:
-    """Return (lon, lat) for a place name via Nominatim."""
-    async with httpx.AsyncClient(timeout=10) as client:
-        r = await client.get(GEOCODE_URL, params={
-            "q": place, "format": "json", "limit": 1,
-        }, headers={"User-Agent": "AutoMPG-FuelEfficiency/1.0"})
+    """Return (lon, lat) for a place name via Photon (OpenStreetMap-based, no rate limit)."""
+    async with httpx.AsyncClient(timeout=15) as client:
+        r = await client.get(GEOCODE_URL, params={"q": place, "limit": 1},
+            headers={"User-Agent": "AutoMPG-FuelEfficiency/1.0 (academic project)"})
         r.raise_for_status()
         data = r.json()
-    if not data:
-        raise HTTPException(400, f"Location not found: '{place}'")
-    return float(data[0]["lon"]), float(data[0]["lat"])
+    features = data.get("features", [])
+    if not features:
+        raise HTTPException(400, f"Location not found: '{place}'. Try adding country — e.g. 'Bangalore, India'")
+    coords = features[0]["geometry"]["coordinates"]  # [lon, lat]
+    return float(coords[0]), float(coords[1])
 
 
 async def _get_route(o_lon: float, o_lat: float, d_lon: float, d_lat: float):
